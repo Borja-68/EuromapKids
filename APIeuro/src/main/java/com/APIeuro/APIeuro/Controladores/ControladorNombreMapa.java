@@ -55,6 +55,6 @@ public class ControladorNombreMapa {
     @GetMapping("/{id}-{idioma}")
     public ResponseEntity<String> obtenerNombreMapa(@PathVariable Integer id, @PathVariable String idioma) {
         if(!servicioMapaNombre.idMapaExiste(id, idioma)) return ResponseEntity.status(HttpStatus.CONFLICT).body("El mapa no tiene ese idioma registrado o no está registrado el mapa");
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(servicioMapaNombre.obtenerNombreDelMapa(id,idioma));
+        return ResponseEntity.status(HttpStatus.OK).body(servicioMapaNombre.obtenerNombreDelMapa(id,idioma));
     }
 }

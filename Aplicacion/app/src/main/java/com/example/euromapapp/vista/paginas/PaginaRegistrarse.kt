@@ -149,7 +149,15 @@ fun PaginaRegistrarse(
 
                 AceptarBoton(
                     msj = paginaSignUpUi.obtenerString("mensaje_btn_crear",idioma),
-                    accion = onSignUpClick,
+                    accion = {
+                        paginaSignUpUi.registrarse(
+                            idioma = uiState.idiomas.get(posicionIdioma),
+                            modoOscuro = modoOscuroState.modoOscuro,
+                            imagen = uiState.imagenPerfil.get(posicionImagen),
+                            onSuccess = onSignUpClick,
+                            onError = {}
+                        )
+                    },
                     modifier = Modifier.fillMaxWidth()
                 )
             }

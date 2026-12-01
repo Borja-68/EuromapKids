@@ -13,7 +13,5 @@ public class DatosUsuarioDTO {
 
     private String idioma;
 
-    private byte[] imagenUsuario;
-
     private boolean modoOscuro;
 }

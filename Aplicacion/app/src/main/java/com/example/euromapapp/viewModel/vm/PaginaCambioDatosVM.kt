@@ -2,21 +2,48 @@ package com.example.euromapapp.viewModel.vm
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
+import com.example.euromapapp.repositorio.DTO.ModificaUsuarioDTO
+import com.example.euromapapp.repositorio.ReposRetrofit.PreferencesRepo
+import com.example.euromapapp.repositorio.objetosRepo.ObjetoPerfilYCambioDatosRepo
 import com.example.euromapapp.viewModel.Uis.DatosPaginaCambioDatosUiState
+import com.example.euromapapp.viewModel.interfaces.Compilador64
 import com.example.euromapapp.viewModel.interfaces.RecursosString
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class PaginaCambioDatosVM (application: Application) : AndroidViewModel(application),
-    RecursosString {
+    RecursosString, Compilador64 {
     private val _uiState = MutableStateFlow(DatosPaginaCambioDatosUiState())
     val uiState: StateFlow<DatosPaginaCambioDatosUiState> = _uiState.asStateFlow()
     override val context: Context
         get() = getApplication<Application>().applicationContext
 
+    val usuarioActual= PreferencesRepo(context!!)
 
+    val repo= ObjetoPerfilYCambioDatosRepo.repo
+
+    override fun codificarImagen(idImagen: Int): ByteArray {
+        return getApplication<Application>().resources
+            .openRawResource(idImagen)
+            .use { it.readBytes() }
+    }
+
+    fun cargar(){
+        val usuario= usuarioActual.getUsuario()
+        repo.obtenerDatosACambiar(authorization = usuario!!.fwt,
+            id = usuario.id,
+            onSuccess = {it->
+                _uiState.value = _uiState.value.copy(
+                    nombre = it.nombreUsuario
+                )
+            },
+            onError = { Log.e("Log", it)}
+        )
+
+    }
     /**
      * cambia el nombre
      */
@@ -71,5 +98,36 @@ class PaginaCambioDatosVM (application: Application) : AndroidViewModel(applicat
     fun obtenerPosicionIdioma(idioma: String): Int{
         val posicion =_uiState.value.idiomas.indexOfFirst { it==idioma }
         return if(posicion==-1)0 else posicion
+    }
+
+    fun guardar(
+    modoOscuro: Boolean,
+    idioma: String,
+    imagen: Int,
+    onSuccess: () -> Unit,
+    onError: () -> Unit
+    ){
+        val usuario=usuarioActual.getUsuario()
+        repo.modificarDatos(
+            authorization = usuario!!.fwt,
+            id = usuario.id,
+            nuevosDatos = ModificaUsuarioDTO(
+                nombreUsuario = _uiState.value.nombre,
+                contrasenaUsuario = _uiState.value.contrasena,
+                modoOscuro = modoOscuro,
+                idioma = idioma,
+                imagenUsuario = codificarImagen(imagen)
+            ),
+            onSuccess = {
+                usuarioActual.setIdiomaYModo(
+                    idioma= idioma,
+                    modoOscuro = modoOscuro,
+                    onSuccess = onSuccess,
+                    onError={ Log.e("Crear", "no se guerdo el preferences") }
+                )
+
+            },
+            onError = { Log.e("Crear", it) }
+        )
     }
 }

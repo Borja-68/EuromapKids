@@ -3,6 +3,7 @@ package com.example.euromapapp.viewModel.vm
 import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
+import com.example.euromapapp.repositorio.ReposRetrofit.PreferencesRepo
 import com.example.euromapapp.viewModel.Uis.MainUiState
 import com.example.euromapapp.viewModel.interfaces.RecursosString
 
@@ -17,6 +18,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application), R
     override val context: Context
         get() = getApplication<Application>().applicationContext
 
+    val usuarioActual= PreferencesRepo(context!!)
+
+    fun cargar(){
+        val currentUser = usuarioActual.getUsuario()
+        if(!currentUser!!.fwt.equals(""))
+            _uiState.value=_uiState.value.copy(logueado = true,
+            idioma = currentUser.idioma,
+            modoOscuro = currentUser.modoOscuro
+            )
+    }
     fun setModoOscuro(){
         _uiState.value = _uiState.value.copy(modoOscuro = !uiState.value.modoOscuro)
     }
@@ -57,6 +68,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application), R
 
     fun setIdioma(idioma: String){
         _uiState.value = _uiState.value.copy(idioma = idioma)
+    }
+    fun salirLogueado(onSuccess:()-> Unit, onError: ()->Unit){
+        usuarioActual.cerrarSesion(
+            onSuccess = {
+                _uiState.value=_uiState.value.copy(logueado = false)
+                onSuccess()
+            },
+            onError = onError
+        )
     }
 }
 

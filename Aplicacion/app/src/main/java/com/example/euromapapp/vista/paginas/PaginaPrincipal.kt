@@ -8,6 +8,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -21,14 +22,8 @@ import com.example.euromapapp.componentes.DatosTituloCaja
 import com.example.euromapapp.viewModel.Uis.DatosTarjetaPrincipal
 import com.example.euromapapp.viewModel.vm.PaginaPrincipalVM
 
-val tipos: List<DatosTituloCaja> = listOf(DatosTituloCaja(titulo = "Politicos"),
-    DatosTituloCaja(titulo = "Politicos"),
-    DatosTituloCaja(titulo = "Politicos"),
-    DatosTituloCaja(titulo = "Politicos"),
-    DatosTituloCaja(titulo = "Politicos"))
-
 val tamanioCajaPrincipal=500
-val tamanioTextoPrincipal=40
+val tamanioTextoPrincipal=50
 @Composable
 fun PaginaPrincipal(
     idioma: String="",
@@ -36,6 +31,9 @@ fun PaginaPrincipal(
     onItemClick: (String,Int) -> Unit={_,_ ->}
 
 ){
+    LaunchedEffect(paginaPrincipalUi) {
+        paginaPrincipalUi.cargar()
+    }
     val uiState by paginaPrincipalUi.uiState.collectAsState()
     Box(
         Modifier
@@ -50,7 +48,7 @@ fun PaginaPrincipal(
                 TarjetaPrincipal(
                     msjNombreTipo = paginaPrincipalUi.obtenerString("titulo_tipomapa_"+it.lowercase(), idioma),
                     msjInferior = paginaPrincipalUi.obtenerString("submsj_tipo",idioma),
-                    accion = {onItemClick(it,0)},
+                    accion = {onItemClick("politicos",0)},
                     imagen = R.drawable.icono_mapa,
                     colorImagen = MaterialTheme.colorScheme.tertiary
                 )

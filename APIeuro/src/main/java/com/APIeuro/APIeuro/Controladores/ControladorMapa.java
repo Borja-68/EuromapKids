@@ -44,6 +44,15 @@ public class ControladorMapa {
 
     @GetMapping("/{tipoMapa}")
     public ResponseEntity<List<TipoMapaDTO>> obtenerMapasTipo(@PathVariable String tipoMapa) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(servicioMapa.obtenerMapasPorTipo(tipoMapa));
+        List<TipoMapaDTO> mapas = servicioMapa.obtenerMapasPorTipo(tipoMapa);
+        if (!mapas.isEmpty()) return ResponseEntity.status(HttpStatus.OK).body(mapas);
+        else return ResponseEntity.status(HttpStatus.CONFLICT).body(mapas);
+    }
+
+    @GetMapping("/tipos")
+    public ResponseEntity<List<String>> obtenerMapasTipo() {
+        List<String> tipos= servicioMapa.obtenerTipos();
+        if(!tipos.isEmpty())return ResponseEntity.status(HttpStatus.OK).body(tipos);
+        else return ResponseEntity.status(HttpStatus.CONFLICT).body(tipos);
     }
 }

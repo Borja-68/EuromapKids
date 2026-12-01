@@ -10,6 +10,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -46,6 +47,10 @@ fun PaginaCambioDatos(
     paginaCambiaDatosUi : PaginaCambioDatosVM = viewModel(),
     onItemClick: () -> Unit={},
 ) {
+    LaunchedEffect(paginaCambiaDatosUi) {
+        paginaCambiaDatosUi.cargar()
+    }
+
     val uiState by paginaCambiaDatosUi.uiState.collectAsState()
     val modoOscuroState by main.uiState.collectAsState()
 
@@ -93,7 +98,7 @@ fun PaginaCambioDatos(
                 ComponenteTextFieldContrasena(
                     DatosTextField(
                         msjPregunta = paginaCambiaDatosUi.obtenerString(
-                            nombre = "mensaje_contrasena_usuario",
+                            nombre = "mensaje_contrasena_cambiadatos_usuario",
                             idioma = idioma
                         ),
                         listaColor = listOf(
@@ -149,7 +154,14 @@ fun PaginaCambioDatos(
 
                 AceptarBoton(
                     msj = paginaCambiaDatosUi.obtenerString("mensaje_btn_guardar", idioma),
-                    accion = onItemClick,
+                    accion = {
+                        paginaCambiaDatosUi.guardar(modoOscuro = modoOscuroState.modoOscuro,
+                            imagen = uiState.imagenPerfil.get(posicionImagen),
+                            idioma = uiState.idiomas.get(posicionIdioma),
+                            onSuccess = onItemClick,
+                            onError = {}
+                        )
+                    },
                     modifier = Modifier.fillMaxWidth()
                 )
             }

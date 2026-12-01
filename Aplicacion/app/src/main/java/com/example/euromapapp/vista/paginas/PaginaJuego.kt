@@ -39,7 +39,10 @@ fun PaginaJuego(
         onTiempoFinalizado = { tiempoMs ->
             if (tiempoMs > 0L) {
                 uiState.tiempoFinalMs=tiempoMs
-                accionFin(tipoMapa, idMapa)
+                paginaJuegoUi.salida(
+                    onSuccess = {accionFin(tipoMapa, idMapa)},
+                    onError = {}
+                )
             }
         }
     )

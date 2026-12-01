@@ -1,5 +1,6 @@
 package com.APIeuro.APIeuro.Servicios;
 
+import com.APIeuro.APIeuro.DTO.DatosACambiarDTO;
 import com.APIeuro.APIeuro.DTO.DatosUsuarioDTO;
 import com.APIeuro.APIeuro.Entidades.Usuario;
 import com.APIeuro.APIeuro.Repositorios.UsuarioRepository;
@@ -65,5 +66,9 @@ public class ServicioUsuario {
 
     public DatosUsuarioDTO obtenerDatosUsuarioPorCorreo(String correo){
         return repoUsuario.obtenerDatosUsuarioPorCorreo(correo);
+    }
+
+    public DatosACambiarDTO obtenerDatosACambiar(Integer id){
+        return repoUsuario.obtenerDatosACambiar(id);
     }
 }

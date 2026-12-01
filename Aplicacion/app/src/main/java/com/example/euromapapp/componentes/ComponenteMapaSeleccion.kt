@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 data class DatosComponenteImagenMapaSeleccion(
-   val id: Int,
+   val imagen: ByteArray,
    val nombre: String,
    val posicion: Int,
    val total: Int,
@@ -57,8 +57,8 @@ fun ComponenteImagenMapaSeleccion(
                 .fillMaxWidth()
                 .height(244.dp)
         ) {
-            ComponenteImagenLocal(
-                id = datos.id,
+            ComponenteImagenBaseDatos(
+                imagen = datos.imagen,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop,
                 forma = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)

@@ -6,11 +6,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -22,16 +22,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.euromapapp.componentes.BotonesClasificacionJugar
-import com.example.euromapapp.componentes.BotonesDobleAvanzarNivel
-import com.example.euromapapp.componentes.ComponenteImagenLocal
 import com.example.euromapapp.componentes.ComponenteImagenMapaSeleccion
-import com.example.euromapapp.componentes.ComponenteTitulo
-import com.example.euromapapp.componentes.ComponenteTituloCaja
 import com.example.euromapapp.componentes.DatosBotonDobleClasificacionJugar
-import com.example.euromapapp.componentes.DatosBotonDoblePasaNivel
 import com.example.euromapapp.componentes.DatosComponenteImagenMapaSeleccion
-import com.example.euromapapp.componentes.DatosTituloCaja
-import com.example.euromapapp.componentes.DenegarBoton
 import com.example.euromapapp.viewModel.vm.PaginaSeleccionNivelVM
 
 val tamanioTextoNombreMapaSeleccion=40
@@ -49,8 +42,23 @@ fun PaginaSeleccionNivel(
     accionClickImagen: (Int,String) -> Unit={_, _ ->},
     onClickClasificacion: (Int,String)-> Unit={_, _ ->}
 ) {
+    LaunchedEffect(paginaSeleccionNivelUi) {
+        paginaSeleccionNivelUi.cargar(tipo = tipo)
+    }
+    var inicio= true
     val uiState by paginaSeleccionNivelUi.uiState.collectAsState()
     var posicionMapa by remember { mutableIntStateOf(paginaSeleccionNivelUi.obtenerPosicionMapaId(mapaId = idMapa))  }
+
+        if(inicio) {
+            paginaSeleccionNivelUi.obtenerNombre(
+                idMapa = uiState.mapas.get(posicionMapa).idMapa,
+                idioma = idioma
+            )
+            paginaSeleccionNivelUi.obtenerPuntuacion(
+                idMapa = uiState.mapas.get(posicionMapa).idMapa
+            )
+            inicio=false
+        }
 
     Box(
         Modifier
@@ -68,15 +76,25 @@ fun PaginaSeleccionNivel(
             ComponenteImagenMapaSeleccion(
                     datos = DatosComponenteImagenMapaSeleccion(
                     modifier = Modifier,
-                    id = uiState.mapas.get(posicionMapa).imagenMapa,
+                    imagen = uiState.mapas.get(posicionMapa).imagen,
                     nombre = uiState.nombreMapa,
                     total = uiState.mapas.size,
                     posicion = posicionMapa,
                     onAnterior = {
                         posicionMapa = paginaSeleccionNivelUi.mapaAnterior(posicionMapa)
+                        paginaSeleccionNivelUi.obtenerNombre(
+                            idMapa = uiState.mapas.get(posicionMapa).idMapa,
+                            idioma = idioma
+                        )
+                        paginaSeleccionNivelUi.obtenerPuntuacion(idMapa = uiState.mapas.get(posicionMapa).idMapa)
                     },
                     onSiguiente = {
                         posicionMapa= paginaSeleccionNivelUi.mapaSiguiente(posicionMapa)
+                        paginaSeleccionNivelUi.obtenerNombre(
+                            idMapa = uiState.mapas.get(posicionMapa).idMapa,
+                            idioma = idioma
+                        )
+                        paginaSeleccionNivelUi.obtenerPuntuacion(idMapa = uiState.mapas.get(posicionMapa).idMapa)
                     }
                 )
             )
@@ -89,7 +107,7 @@ fun PaginaSeleccionNivel(
                     msjTiempo = paginaSeleccionNivelUi.obtenerString("msj_tiempo",idioma),
                     imagen = paginaSeleccionNivelUi.drawableParaRango(uiState.puntuacion.rango),
                     tiempo = uiState.puntuacion.tiempo,
-                    aciertos = uiState.puntuacion.aciertos
+                    aciertos = uiState.puntuacion.resultado
                 ),
                 tamanio = tamanioPuntuacionMapaSeleccion)
 

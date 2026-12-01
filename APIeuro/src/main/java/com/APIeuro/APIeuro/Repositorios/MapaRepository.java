@@ -23,5 +23,8 @@ public interface MapaRepository extends JpaRepository<Mapa, Integer> {
     @Query("select new com.APIeuro.APIeuro.DTO.TipoMapaDTO(map.idMapa,map.imagen) from Mapa map where map.tipoMapa=:tipo")
     List<TipoMapaDTO> obtenerMapasPorTipo(@Param("tipo") String tipo);
 
+    @Query("select distinct map.tipoMapa from Mapa map")
+    List<String> obtenerTipos();
+
 }
 

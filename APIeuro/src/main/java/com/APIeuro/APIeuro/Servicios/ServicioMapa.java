@@ -38,4 +38,7 @@ public class ServicioMapa {
     public boolean idExiste(Integer id){
         return repoMapa.idExiste(id) !=null;
     }
+
+    public List<String> obtenerTipos(){return repoMapa.obtenerTipos(); }
+
 }

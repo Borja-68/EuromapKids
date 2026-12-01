@@ -1,8 +1,5 @@
 package com.APIeuro.APIeuro.Controladores;
-import com.APIeuro.APIeuro.DTO.CreaUsuarioDTO;
-import com.APIeuro.APIeuro.DTO.DatosUsuarioDTO;
-import com.APIeuro.APIeuro.DTO.Login;
-import com.APIeuro.APIeuro.DTO.ModificaUsuarioDTO;
+import com.APIeuro.APIeuro.DTO.*;
 import com.APIeuro.APIeuro.Entidades.Usuario;
 import com.APIeuro.APIeuro.Servicios.ServicioUsuario;
 import com.APIeuro.APIeuro.Servicios.ServicioJwt;
@@ -41,7 +38,7 @@ public class ControladorUsuario {
         Usuario usuarioAModificar=servicioUsuario.obtenerUsuarioPorId(id);
         if(!usuarioAModificar.getNombreUsuario().equals(usuarioNuevo.getNombreUsuario()) && servicioUsuario.nombreExiste(usuarioNuevo.getNombreUsuario())) return ResponseEntity.status(HttpStatus.CONFLICT).body("Nombre usuario ya existente");
         if(!usuarioAModificar.getNombreUsuario().equals(usuarioNuevo.getNombreUsuario()))usuarioAModificar.setNombreUsuario(usuarioNuevo.getNombreUsuario());
-        if(!servicioUsuario.verificarContrasena(usuarioNuevo.getContrasenaUsuario(),usuarioAModificar.getContrasenaUsuario())){
+        if(!servicioUsuario.verificarContrasena(usuarioNuevo.getContrasenaUsuario(),usuarioAModificar.getContrasenaUsuario()) || !usuarioNuevo.getContrasenaUsuario().equals("")){
             usuarioAModificar.setContrasenaUsuario(usuarioNuevo.getContrasenaUsuario());
             servicioUsuario.encriptarContrasena(usuarioAModificar);
         }
@@ -66,25 +63,34 @@ public class ControladorUsuario {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(new DatosUsuarioDTO());
     }
 
+    @GetMapping("/datos/{id}")
+    public ResponseEntity<DatosACambiarDTO> getDatosACambiar(@PathVariable Integer id) {
+        DatosACambiarDTO datos= servicioUsuario.obtenerDatosACambiar(id);
+        if(datos != null){
+            return ResponseEntity.status(HttpStatus.OK).body(datos);
+        }
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new DatosACambiarDTO());
+    }
+
     @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody Login credenciales) {
+    public ResponseEntity<String> login(@RequestBody Login credenciales) {
         String nombreOCorreo;
-        if(credenciales.getNombreUsuario()!=null)nombreOCorreo=credenciales.getNombreUsuario();
+        if(credenciales.getNombreUsuario()!=null && !credenciales.getNombreUsuario().equals(""))nombreOCorreo=credenciales.getNombreUsuario();
         else nombreOCorreo=credenciales.getCorreoUsuario();
         String contrasena = credenciales.getContrasenaUsuario();
         Usuario usu;
         if(servicioUsuario.correoExiste(nombreOCorreo)){
             usu=servicioUsuario.obtenerUsuarioPorCorreo(nombreOCorreo);
-            if(servicioUsuario.verificarContrasena(contrasena,usu.getContrasenaUsuario()))return ResponseEntity.ok(java.util.Map.of("token", servicioJwt.crearToken(usu.getIdUsuario().toString())));
-            else return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(java.util.Map.of("error", "Credenciales incorrectas"));
+            if(servicioUsuario.verificarContrasena(contrasena,usu.getContrasenaUsuario()))return ResponseEntity.ok(servicioJwt.crearToken(usu.getIdUsuario().toString()));
+            else return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Credenciales incorrectas");
         }
 
         if(servicioUsuario.nombreExiste(nombreOCorreo)){
             usu=servicioUsuario.obtenerUsuarioPorNombre(nombreOCorreo);
-            if(servicioUsuario.verificarContrasena(contrasena,usu.getContrasenaUsuario()))return ResponseEntity.ok(java.util.Map.of("token", servicioJwt.crearToken(usu.getIdUsuario().toString())));
-            else return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(java.util.Map.of("error", "Credenciales incorrectas"));
+            if(servicioUsuario.verificarContrasena(contrasena,usu.getContrasenaUsuario()))return ResponseEntity.ok(servicioJwt.crearToken(usu.getIdUsuario().toString()));
+            else return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Credenciales incorrectas");
         }
 
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(java.util.Map.of("error", "Credenciales incorrectas"));
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Credenciales incorrectas");
     }
 }

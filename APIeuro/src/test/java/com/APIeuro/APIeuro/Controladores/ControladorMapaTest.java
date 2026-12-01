@@ -60,4 +60,26 @@ class ControladorMapaTest {
         assertEquals(409, respuesta.getStatusCode().value());
         assertSame(mapas, respuesta.getBody());
     }
+
+    @Test void obtenerTiposDevuelveListaYRespondeOkSiHayTipos() {
+        List<String> tipos = List.of("Europa", "Asia");
+        when(servicio.obtenerTipos()).thenReturn(tipos);
+
+        var respuesta = controlador.obtenerMapasTipo();
+
+        assertEquals(200, respuesta.getStatusCode().value());
+        assertSame(tipos, respuesta.getBody());
+        verify(servicio).obtenerTipos();
+    }
+
+    @Test void obtenerTiposRespondeConflictoSiLaListaEstaVacia() {
+        List<String> tipos = List.of();
+        when(servicio.obtenerTipos()).thenReturn(tipos);
+
+        var respuesta = controlador.obtenerMapasTipo();
+
+        assertEquals(409, respuesta.getStatusCode().value());
+        assertSame(tipos, respuesta.getBody());
+        verify(servicio).obtenerTipos();
+    }
 }

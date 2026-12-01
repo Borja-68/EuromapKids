@@ -4,6 +4,7 @@ import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -29,6 +30,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/euroAPI/usuario/registro", "/euroAPI/usuario/login",
                                 "/api-euro/**", "/swagger/**", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers(HttpMethod.PATCH,"/euroAPI/mapa/{id}","/euroAPI/nombreMapa").permitAll()
+                        .requestMatchers(HttpMethod.POST,"/euroAPI/mapa","/euroAPI/nombreMapa").permitAll()
+                        .requestMatchers(HttpMethod.DELETE,"/euroAPI/mapa/{id}","/euroAPI/nombreMapa/{id}-{idioma}","/euroAPI/usuario/{id}").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth -> oauth.jwt(Customizer.withDefaults()))
                 .build();

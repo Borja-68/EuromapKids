@@ -3,8 +3,11 @@ package com.example.euromapapp.viewModel.vm
 import android.app.Application
 import android.content.Context
 import android.util.Base64
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
-import com.example.euromapapp.viewModel.Uis.PaginaJuegoUiState
+import com.example.euromapapp.repositorio.DTO.PuntuacionesDTO
+import com.example.euromapapp.repositorio.ReposRetrofit.PreferencesRepo
+import com.example.euromapapp.repositorio.objetosRepo.ObjetoPerfilYCambioDatosRepo
 import com.example.euromapapp.viewModel.Uis.PaginaPerfilUiState
 import com.example.euromapapp.viewModel.interfaces.Decompilador64
 import com.example.euromapapp.viewModel.interfaces.RecursosString
@@ -17,7 +20,40 @@ class PaginaPerfilVM(application: Application) : AndroidViewModel(application), 
     val uiState: StateFlow<PaginaPerfilUiState> = _uiState.asStateFlow()
     override val context: Context
         get() = getApplication<Application>().applicationContext
+    val usuarioActual= PreferencesRepo(context!!)
 
+    val repo= ObjetoPerfilYCambioDatosRepo.repo
+
+    fun cargar(){
+       val usuario= usuarioActual.getUsuario()
+        repo.obtenerDatosACambiar(authorization = usuario!!.fwt,
+            id = usuario.id,
+            onSuccess = {it->
+                _uiState.value = _uiState.value.copy(nombreUsuario = it.nombreUsuario,
+                    correoUsuario = it.correoUsuario,
+                    imagenPerfil = decodificarImagen(it.imagenUsuario)
+                )
+                repo.obtenerPuntuaciones(authorization = usuario.fwt,
+                    nombre = it.nombreUsuario,
+                    onSuccess ={puntuaciones->
+                        _uiState.value = _uiState.value.copy(
+                            tarjetasUsuario = puntuaciones.map {puntuacion->
+                                PuntuacionesDTO(
+                                    aciertos = puntuacion.resultado,
+                                    nombreMapa = puntuacion.nombreMapa,
+                                    tiempo = puntuacion.tiempo,
+                                    tipo = puntuacion.tipoMapa,
+                                    rango = puntuacion.rango
+                                )
+                            }
+                        )
+                    },
+                    onError = { Log.e("Log", it)})
+            },
+            onError = { Log.e("Log", it)}
+        )
+
+    }
 
     override fun decodificarImagen(base64: String): ByteArray {
         val contenido = base64.substringAfter(",", base64).trim()

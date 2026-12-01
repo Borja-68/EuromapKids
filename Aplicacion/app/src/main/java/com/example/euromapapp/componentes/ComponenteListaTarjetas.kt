@@ -52,7 +52,10 @@ fun ComponenteListaTarjetasVerticalTipos(
         )
         {
             items(tipos) { tipos ->
-                ComponenteTarjetaHorizontalPrincipal(tipos)
+                ComponenteTarjetaHorizontalPrincipal(
+                    contenido = tipos,
+                    tamanio = tamanio
+                )
             }
         }
     }

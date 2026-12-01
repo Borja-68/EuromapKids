@@ -107,7 +107,12 @@ fun PaginaInicioSesion(
                         msjBot1 = paginaLoginUi.obtenerString("app_login",idioma),
                         msjBot2 = paginaLoginUi.obtenerString("app_sign_up",idioma),
                         modifierBotones = Modifier.fillMaxWidth(),
-                        accionBoton1 = onItemClick,
+                        accionBoton1 = {
+                            paginaLoginUi.InicioSesion(
+                                onSuccess = onItemClick,
+                                onError = {}
+                            )
+                        },
                         accionBoton2 = onSignUpClick
                     )
                 )

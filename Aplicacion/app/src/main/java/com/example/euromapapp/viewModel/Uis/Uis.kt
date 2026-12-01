@@ -1,8 +1,6 @@
 package com.example.euromapapp.viewModel.Uis
 
 import TarjetaClasificacion
-import TarjetaResultado
-import TarjetaResultadoPerfil
 import com.example.euromapapp.R
 import com.example.euromapapp.repositorio.DTO.PuntuacionDTO
 import com.example.euromapapp.repositorio.DTO.PuntuacionesDTO
@@ -25,19 +23,19 @@ data class MainUiState(
     val logueado: Boolean=false,
     val accionRegreso: () -> Unit={}
 )
-data class PaginaSeleccionNivelUiState(
-    val mapas: List<TipoMapaDTO> = listOf<TipoMapaDTO>(
-        TipoMapaDTO(idMapa = 1 , imagenMapa = R.drawable.avatar_picaxu),
-        TipoMapaDTO(2,R.drawable.rango_c),
-        TipoMapaDTO(idMapa = 3 , imagenMapa = R.drawable.rango_a),
-        TipoMapaDTO(idMapa = 4 , imagenMapa = R.drawable.rango_b),
-        TipoMapaDTO(idMapa = 5 , imagenMapa = R.drawable.rango_s),
 
+data class DatosSelccionNivel(
+    val idMapa: Int=0,
+    val imagen: ByteArray=byteArrayOf()
+)
+data class PaginaSeleccionNivelUiState(
+    val mapas: List<DatosSelccionNivel> = listOf<DatosSelccionNivel>(
+        DatosSelccionNivel(idMapa = 1 ),
         ),
     var nombreMapa: String = "",
     var puntuacion: PuntuacionDTO = PuntuacionDTO(
         rango = 'a',
-        aciertos = "1/10",
+        resultado = "1/10",
         tiempo = "10:10:10")
 )
 
@@ -58,7 +56,7 @@ data class PaginaClasificacionUiState(
 )
 
 data class PaginaPerfilUiState(
-    val imagenPerfil: Int = R.drawable.avatar_picaxu,
+    val imagenPerfil: ByteArray = byteArrayOf(),
     val nombreUsuario: String="aitana",
     val correoUsuario: String="aitana@gmail.com",
     val tarjetasUsuario: List<PuntuacionesDTO> = listOf(PuntuacionesDTO(rango = 'A', aciertos = "7/10", nombreMapa = "asa", tipo = "es", tiempo = "10:10:10"),

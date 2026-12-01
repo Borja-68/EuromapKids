@@ -94,7 +94,8 @@ public class ControladorPuntuacion {
     public ResponseEntity<PuntuacionPersonalDTOEnvio> datosMapaUsuario(@PathVariable Integer idMapa, @PathVariable Integer idUsuario) {
         if(!servicioPuntuacion.puntuacionExiste(idMapa,idUsuario)) return ResponseEntity.status(HttpStatus.CONFLICT).body(new PuntuacionPersonalDTOEnvio());
         PuntuacionPersonalDTO puntuacion =servicioPuntuacion.obtenerPuntuacionPersonal(idMapa,idUsuario);
-        return ResponseEntity.status(HttpStatus.OK).body(new PuntuacionPersonalDTOEnvio(servicioPuntuacion.obtenerTotal(puntuacion.getAciertos(),puntuacion.getFallos()),
+        return ResponseEntity.status(HttpStatus.OK).body(new PuntuacionPersonalDTOEnvio(
+                servicioPuntuacion.obtenerTotal(puntuacion.getAciertos(),puntuacion.getFallos()),
                 servicioPuntuacion.formatoTiempo(puntuacion.getTiempo()),
                 puntuacion.getRango()));
     }
@@ -105,11 +106,15 @@ public class ControladorPuntuacion {
         List<PuntuacionPersonalPorTipo>puntuaciones =servicioPuntuacion.obtenerPuntuacionesPersonales(nombreUsuario);
         List<PuntuacionPersonalPorTipoEnvio>puntuacionPersonalPorTipoEnvios=new ArrayList<>();
         for(PuntuacionPersonalPorTipo puntuacion : puntuaciones){
-            puntuacionPersonalPorTipoEnvios.add(new PuntuacionPersonalPorTipoEnvio(puntuacion.getNombreMapa(),
-                    puntuacion.getTipoMapa(),
-                    servicioPuntuacion.obtenerTotal(puntuacion.getAciertos(),puntuacion.getFallos()),
-                    servicioPuntuacion.formatoTiempo(puntuacion.getTiempo()),
-                    puntuacion.getRango()));
+            puntuacionPersonalPorTipoEnvios.add(
+                    new PuntuacionPersonalPorTipoEnvio(
+                        puntuacion.getNombreMapa(),
+                        puntuacion.getTipoMapa(),
+                        servicioPuntuacion.obtenerTotal(puntuacion.getAciertos(),puntuacion.getFallos()),
+                        servicioPuntuacion.formatoTiempo(puntuacion.getTiempo()),
+                        puntuacion.getRango()
+                    )
+            );
         }
         return ResponseEntity.status(HttpStatus.OK).body(puntuacionPersonalPorTipoEnvios);
 

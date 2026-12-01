@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,6 +42,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val viewMain: MainViewModel =viewModel()
+            viewMain.cargar()
+
+
             val uiState by viewMain.uiState.collectAsState()
 
             EuromapAppTheme(darkTheme = uiState.modoOscuro) {
@@ -51,7 +55,12 @@ class MainActivity : ComponentActivity() {
                             ComponenteTopBar(
                                 title = stringResource(R.string.app_name),
                                 accionPerfil = { navController.navigate("perfil") },
-                                accionCerrarSesion = { navController.navigate("login") }
+                                accionCerrarSesion = {
+                                    viewMain.salirLogueado(
+                                    onSuccess = {navController.navigate("login")},
+                                    onError = {}
+                                    )
+                                }
                             )
                         }
                         if(uiState.topbarAccionAtras){

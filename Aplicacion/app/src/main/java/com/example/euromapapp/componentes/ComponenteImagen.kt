@@ -67,7 +67,6 @@ fun ComponenteImagen(
 fun ComponenteImagenLocal(
     id: Int,
     tamanio: Int = 40,
-    onClick: () -> Unit = {},
     color: Color= Color.Transparent,
     modifier: Modifier = Modifier.size(tamanio.dp),
     contentScale: ContentScale = ContentScale.Fit,
@@ -92,15 +91,20 @@ fun ComponenteImagenLocal(
 fun ComponenteImagenBaseDatos(
     imagen: ByteArray?,
     tamanio: Int = 40,
-    accion: ()-> Unit ={}
+    color: Color= Color.Transparent,
+    modifier: Modifier = Modifier.size(tamanio.dp),
+    contentScale: ContentScale = ContentScale.Fit,
+    forma: Shape = RoundedCornerShape(10.dp)
 ) {
-Box(Modifier.clickable(onClick = accion)){
+Box(Modifier){
     AsyncImage(
         model =  imagen,
         modifier = Modifier
-            .size(width = tamanio.dp, height = tamanio.dp)
+            .background(color=color)
+            .fillMaxSize()
             .padding(vertical = 2.dp, horizontal = 2.dp)
-            .clip(shape = RoundedCornerShape(10.dp)),
+            .clip(forma),
+        contentScale = contentScale,
         contentDescription = "imagen categoria"
     )
 }

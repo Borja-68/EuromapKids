@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -19,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.euromapapp.R
 import com.example.euromapapp.componentes.AceptarBoton
+import com.example.euromapapp.componentes.ComponenteImagenRedondeadaBase
 import com.example.euromapapp.componentes.ComponenteImagenRedondeadaLocal
 import com.example.euromapapp.componentes.ComponenteListaTarjetasVerticalPerfil
 import com.example.euromapapp.componentes.ComponenteTitulo
@@ -35,6 +37,9 @@ fun PaginaPerfil(
     paginaPerfilUi : PaginaPerfilVM = viewModel(),
     accionCambioDatos: () -> Unit={}
 ){
+    LaunchedEffect(paginaPerfilUi) {
+        paginaPerfilUi.cargar()
+    }
     val uiState by paginaPerfilUi.uiState.collectAsState()
     Box(
         Modifier
@@ -50,8 +55,8 @@ fun PaginaPerfil(
 
         ) {
 
-            ComponenteImagenRedondeadaLocal(
-                id = uiState.imagenPerfil,
+            ComponenteImagenRedondeadaBase(
+                imagen = uiState.imagenPerfil,
                 tamanio = tamanioImagenPerfil
             )
             ComponenteTitulo(uiState.nombreUsuario)
