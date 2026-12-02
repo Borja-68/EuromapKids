@@ -264,7 +264,9 @@ fun BotonesDobleAvanzarLineaImagen(datosBotones: DatosBotonDoblePasaImagen) {
         }
         Box(  modifier = Modifier.weight(0.5f),
             contentAlignment = Alignment.Center){
-            ComponenteImagenRedondeadaLocal(datosBotones.imagen, tamanio = datosBotones.tamanioImagen)
+            ComponenteImagenRedondeadaLocal(
+                datosBotones.imagen,
+                tamanio = (datosBotones.tamanioImagen*1.2).toInt())
         }
         Box(
             modifier = Modifier.weight(0.25f)
