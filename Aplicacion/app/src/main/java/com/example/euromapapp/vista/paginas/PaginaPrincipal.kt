@@ -23,7 +23,7 @@ import com.example.euromapapp.viewModel.Uis.DatosTarjetaPrincipal
 import com.example.euromapapp.viewModel.vm.PaginaPrincipalVM
 
 val tamanioCajaPrincipal=500
-val tamanioTextoPrincipal=50
+val tamanioTextoPrincipal=45
 @Composable
 fun PaginaPrincipal(
     idioma: String="",

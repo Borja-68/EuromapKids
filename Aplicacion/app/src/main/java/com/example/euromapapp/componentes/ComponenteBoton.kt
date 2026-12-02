@@ -134,10 +134,10 @@ fun AvanzarBoton(
     accion: () -> Unit = {}
 ) {
     var listaColor = listOf<Color>(
-        MaterialTheme.colorScheme.onBackground,
-        MaterialTheme.colorScheme.background,
         MaterialTheme.colorScheme.secondary,
-        MaterialTheme.colorScheme.onSecondary
+        MaterialTheme.colorScheme.onSecondary,
+        MaterialTheme.colorScheme.primary,
+        MaterialTheme.colorScheme.onPrimary
     )
     ComponenteBoton(
         datos = DatosBoton(

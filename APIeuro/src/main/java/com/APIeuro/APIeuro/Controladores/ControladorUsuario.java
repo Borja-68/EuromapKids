@@ -38,7 +38,7 @@ public class ControladorUsuario {
         Usuario usuarioAModificar=servicioUsuario.obtenerUsuarioPorId(id);
         if(!usuarioAModificar.getNombreUsuario().equals(usuarioNuevo.getNombreUsuario()) && servicioUsuario.nombreExiste(usuarioNuevo.getNombreUsuario())) return ResponseEntity.status(HttpStatus.CONFLICT).body("Nombre usuario ya existente");
         if(!usuarioAModificar.getNombreUsuario().equals(usuarioNuevo.getNombreUsuario()))usuarioAModificar.setNombreUsuario(usuarioNuevo.getNombreUsuario());
-        if(!servicioUsuario.verificarContrasena(usuarioNuevo.getContrasenaUsuario(),usuarioAModificar.getContrasenaUsuario()) || !usuarioNuevo.getContrasenaUsuario().equals("")){
+        if(!servicioUsuario.verificarContrasena(usuarioNuevo.getContrasenaUsuario(),usuarioAModificar.getContrasenaUsuario()) && !usuarioNuevo.getContrasenaUsuario().equals("")){
             usuarioAModificar.setContrasenaUsuario(usuarioNuevo.getContrasenaUsuario());
             servicioUsuario.encriptarContrasena(usuarioAModificar);
         }

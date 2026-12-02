@@ -35,8 +35,8 @@ import com.example.euromapapp.componentes.DatosTextField
 import com.example.euromapapp.viewModel.vm.PaginaCambioDatosVM
 import com.example.euromapapp.viewModel.vm.MainViewModel
 
-var imagenesCambio: List<Int> =listOf(R.drawable.avatar_picaxu,R.drawable.ic_launcher_background)
-var idiomasCambio: List<String> =listOf("es","en","la")
+var imagenesCambio: List<Int> = listOf(R.drawable.avatar_picaxu, R.drawable.ic_launcher_background)
+var idiomasCambio: List<String> = listOf("es", "en", "la")
 
 /**
  * Pagina para crear una nueva cuenta
@@ -44,8 +44,8 @@ var idiomasCambio: List<String> =listOf("es","en","la")
 @Composable
 fun PaginaCambioDatos(
     main: MainViewModel,
-    paginaCambiaDatosUi : PaginaCambioDatosVM = viewModel(),
-    onItemClick: () -> Unit={},
+    paginaCambiaDatosUi: PaginaCambioDatosVM = viewModel(),
+    onItemClick: () -> Unit = {},
 ) {
     LaunchedEffect(paginaCambiaDatosUi) {
         paginaCambiaDatosUi.cargar()
@@ -55,11 +55,16 @@ fun PaginaCambioDatos(
     val modoOscuroState by main.uiState.collectAsState()
 
     var posicionImagen by remember { mutableIntStateOf(0) }
-    var posicionIdioma by remember { mutableIntStateOf(paginaCambiaDatosUi.obtenerPosicionIdioma(main.getIdioma())) }
+    var posicionIdioma by remember {
+        mutableIntStateOf(
+            paginaCambiaDatosUi.obtenerPosicionIdioma(
+                main.getIdioma()
+            )
+        )
+    }
 
     val idioma = uiState.idiomas.get(posicionIdioma)
 
-    main.setIdioma(idioma)
     Box(
         Modifier
             .fillMaxSize()
@@ -118,29 +123,35 @@ fun PaginaCambioDatos(
 
                 BotonesDobleAvanzarLineaTexto(
                     datosBotones = DatosBotonDoblePasaTexto(
-                    msjBot1 = "<-",
-                    msjBot2 = "->",
-                    texto = paginaCambiaDatosUi.obtenerString(nombre = "titulo_idioma", idioma = uiState.idiomas.get(posicionIdioma)),
-                    accionBoton1 = {
-                        posicionIdioma = paginaCambiaDatosUi.idiomaAnterior(posicionIdioma)
-                    },
-                    accionBoton2 = {
-                        posicionIdioma = paginaCambiaDatosUi.idiomaSiguiente(posicionIdioma)
-                    }
-                ))
+                        msjBot1 = "<-",
+                        msjBot2 = "->",
+                        texto = paginaCambiaDatosUi.obtenerString(
+                            nombre = "titulo_idioma",
+                            idioma = uiState.idiomas.get(posicionIdioma)
+                        ),
+                        accionBoton1 = {
+                            posicionIdioma = paginaCambiaDatosUi.idiomaAnterior(posicionIdioma)
+                            main.setIdioma(idioma)
+                        },
+                        accionBoton2 = {
+                            posicionIdioma = paginaCambiaDatosUi.idiomaSiguiente(posicionIdioma)
+                            main.setIdioma(idioma)
+                        }
+                    )
+                )
 
                 BotonesDobleAvanzarLineaImagen(
                     datosBotones = DatosBotonDoblePasaImagen(
-                    msjBot1 = "<-",
-                    msjBot2 = "->",
-                    imagen = uiState.imagenPerfil.get(posicionImagen),
-                    accionBoton1 = {
-                        posicionImagen = paginaCambiaDatosUi.imagenAnterior(posicionImagen)
-                    },
-                    accionBoton2 = {
-                        posicionImagen = paginaCambiaDatosUi.imagenSiguiente(posicionImagen)
-                    }
-                ))
+                        msjBot1 = "<-",
+                        msjBot2 = "->",
+                        imagen = uiState.imagenPerfil.get(posicionImagen),
+                        accionBoton1 = {
+                            posicionImagen = paginaCambiaDatosUi.imagenAnterior(posicionImagen)
+                        },
+                        accionBoton2 = {
+                            posicionImagen = paginaCambiaDatosUi.imagenSiguiente(posicionImagen)
+                        }
+                    ))
 
                 ComponenteSwitchConTexto(
                     valor = DatosSwitch(
@@ -155,7 +166,8 @@ fun PaginaCambioDatos(
                 AceptarBoton(
                     msj = paginaCambiaDatosUi.obtenerString("mensaje_btn_guardar", idioma),
                     accion = {
-                        paginaCambiaDatosUi.guardar(modoOscuro = modoOscuroState.modoOscuro,
+                        paginaCambiaDatosUi.guardar(
+                            modoOscuro = modoOscuroState.modoOscuro,
                             imagen = uiState.imagenPerfil.get(posicionImagen),
                             idioma = uiState.idiomas.get(posicionIdioma),
                             onSuccess = onItemClick,
@@ -173,5 +185,5 @@ fun PaginaCambioDatos(
 @Preview(showSystemUi = true)
 @Composable
 fun PaginaCambioDatos() {
-       PaginaCambioDatos()
+    PaginaCambioDatos()
 }

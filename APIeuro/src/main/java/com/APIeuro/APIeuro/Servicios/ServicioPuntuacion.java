@@ -67,10 +67,11 @@ public class ServicioPuntuacion {
     }
 
     public String formatoTiempo(long tiempoMs) {
-    String minutos = String.valueOf(Math.floor(tiempoMs / 60000));
-        String segundos = String.valueOf(Math.floor((tiempoMs % 60000) / 1000));
-        String milisegundos = String.valueOf(tiempoMs % 1000);
-        return minutos+":"+segundos+":"+milisegundos;
+        long minutos = tiempoMs / 60000;
+        long segundos = (tiempoMs % 60000) / 1000;
+        long milisegundos = tiempoMs % 1000;
+
+        return minutos + ":" + segundos + ":" + milisegundos;
     }
 
     public String obtenerTotal(int aciertos,int fallos) {

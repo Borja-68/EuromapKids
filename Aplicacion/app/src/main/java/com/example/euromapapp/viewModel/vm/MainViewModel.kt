@@ -29,14 +29,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application), R
             )
     }
     fun setModoOscuro(){
-        _uiState.value = _uiState.value.copy(modoOscuro = !uiState.value.modoOscuro)
+        usuarioActual.setCambioModoOscuro(
+            onSuccess = {_uiState.value = _uiState.value.copy(modoOscuro = !getModoOscuro())},
+            onError = {})
     }
     fun getModoOscuro(): Boolean{
        return _uiState.value.modoOscuro
     }
-    fun setModoOscuroConcreto(modoPrevio: Boolean, accion: ()-> Unit){
-        _uiState.value = _uiState.value.copy(modoOscuro = modoPrevio)
-        accion()
+    fun setRegreso(modoPrevio: Boolean,idioma: String, accion: ()-> Unit){
+        usuarioActual.setIdiomaYModo(
+            idioma = idioma,
+            modoOscuro = modoPrevio,
+            onSuccess = {
+                _uiState.value = _uiState.value.copy(modoOscuro = modoPrevio)
+                _uiState.value = _uiState.value.copy(idioma = idioma)
+                accion() },
+            onError = {}
+        )
     }
 
     fun setTopBarMainConcreto(oculto: Boolean){
@@ -67,7 +76,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application), R
     }
 
     fun setIdioma(idioma: String){
-        _uiState.value = _uiState.value.copy(idioma = idioma)
+        usuarioActual.setIdioma(
+            idioma = idioma,
+            onSuccess = {_uiState.value = _uiState.value.copy(idioma = idioma)},
+            onError = {}
+        )
     }
     fun salirLogueado(onSuccess:()-> Unit, onError: ()->Unit){
         usuarioActual.cerrarSesion(

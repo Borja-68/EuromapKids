@@ -42,7 +42,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val viewMain: MainViewModel =viewModel()
-            viewMain.cargar()
+
+                viewMain.cargar()
+
+
 
 
             val uiState by viewMain.uiState.collectAsState()

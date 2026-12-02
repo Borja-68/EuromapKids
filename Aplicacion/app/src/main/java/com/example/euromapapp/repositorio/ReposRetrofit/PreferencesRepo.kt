@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import com.example.euromapapp.R
 import com.example.euromapapp.repositorio.DTO.PreferenceDTO
 import com.example.euromapapp.repositorio.Interfaces.PreferencesRepoInterface
+import com.example.euromapapp.repositorio.ReposRetrofit.PreferencesRepo.Companion.MODO_OSCURO_KEY
 
 class PreferencesRepo(var context: Context) : PreferencesRepoInterface {
     private var logueado = false
@@ -93,4 +94,28 @@ class PreferencesRepo(var context: Context) : PreferencesRepoInterface {
             if (commit()) onSuccess() else onError()
         }
     }
+
+    override fun setIdioma(
+        idioma: String,
+        onSuccess: () -> Unit,
+        onError: () -> Unit
+    ) {
+        val sp = getSharedPref()
+        with(sp.edit()) {
+            putString(IDIOMA_KEY, idioma)
+            if (commit()) onSuccess() else onError()
+        }
+    }
+    override fun setCambioModoOscuro(
+        onSuccess: () -> Unit,
+        onError: () -> Unit
+    ) {
+        val sp = getSharedPref()
+        with(sp.edit()) {
+            val modoOsc= sp.getBoolean(MODO_OSCURO_KEY, true)
+            putBoolean(MODO_OSCURO_KEY, !modoOsc)
+            if (commit()) onSuccess() else onError()
+        }
+    }
 }
+

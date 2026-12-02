@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -43,14 +44,13 @@ data class DatosComponenteImagenMapaSeleccion(
 fun ComponenteImagenMapaSeleccion(
     datos: DatosComponenteImagenMapaSeleccion
 ) {
-    val fondoTarjeta = Color(0xFF1C1F24)
-    val azulIndicador = Color(0xFFA9C8FF)
+
 
     Column(
         modifier = datos.modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(fondoTarjeta)
+            .background(MaterialTheme.colorScheme.primary)
     ) {
         Box(
             modifier = Modifier
@@ -70,12 +70,12 @@ fun ComponenteImagenMapaSeleccion(
                     .align(Alignment.CenterStart)
                     .padding(start = 8.dp)
                     .size(48.dp)
-                    .background(Color(0xB3101317), CircleShape)
+                    .background(MaterialTheme.colorScheme.secondary, CircleShape)
             ) {
                 Icon(
                     imageVector = Icons.Default.ChevronLeft,
                     contentDescription = "Mapa anterior",
-                    tint = Color.LightGray
+                    tint = MaterialTheme.colorScheme.onSecondary
                 )
             }
 
@@ -85,12 +85,12 @@ fun ComponenteImagenMapaSeleccion(
                     .align(Alignment.CenterEnd)
                     .padding(end = 8.dp)
                     .size(48.dp)
-                    .background(Color(0xB3101317), CircleShape)
+                    .background(MaterialTheme.colorScheme.secondary, CircleShape)
             ) {
                 Icon(
                     imageVector = Icons.Default.ChevronRight,
                     contentDescription = "Mapa siguiente",
-                    tint = Color.LightGray
+                    tint = MaterialTheme.colorScheme.onSecondary
                 )
             }
         }
@@ -103,7 +103,7 @@ fun ComponenteImagenMapaSeleccion(
         ) {
             Text(
                 text = datos.nombre,
-                color = Color(0xFFE5E5EA),
+                color = MaterialTheme.colorScheme.onPrimary,
                 fontSize = 26.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -122,7 +122,7 @@ fun ComponenteImagenMapaSeleccion(
                             )
                             .clip(CircleShape)
                             .background(
-                                if (indice == datos.posicion) azulIndicador
+                                if (indice == datos.posicion) MaterialTheme.colorScheme.onPrimary
                                 else Color(0xFF454950)
                             )
                     )

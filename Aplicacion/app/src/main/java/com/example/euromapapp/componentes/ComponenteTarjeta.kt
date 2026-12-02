@@ -3,12 +3,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fitInside
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -174,8 +177,8 @@ fun ComponenteTarjetaClasificacion(
     contenido: TarjetaClasificacion,
     tamanio: Int = 40
 ) {
-    val cadena=  contenido.posicion.toString()+
-            "    Nombre: "+contenido.nombreUsuario+
+    val cadenaSuperior="    Nombre: "+contenido.nombreUsuario
+    val cadena=
             "    Aciertos: "+contenido.aciertos+
             "    Tiempo: "+contenido.tiempo
     Row(
@@ -183,20 +186,37 @@ fun ComponenteTarjetaClasificacion(
         modifier = Modifier
             .background(color = MaterialTheme.colorScheme.primary)
             .padding(horizontal = 4.dp, vertical = 4.dp)
-            .height(height = (tamanio * 1.25).dp)
             .fillMaxWidth()
     ) {
+        Box(
+            modifier = Modifier
+                .size((tamanio*1.5).dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.onPrimary),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(contenido.posicion.toString(),
+                color = MaterialTheme.colorScheme.secondary)
+        }
+        Column(Modifier.fillMaxWidth()) {
+            Text(
+                text = cadenaSuperior,
+                modifier = Modifier.padding(vertical = 2.dp, horizontal = 4.dp),
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontSize = (tamanio * 0.5).sp,
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 1
+            )
 
-        Text(
-            text = cadena,
-            modifier = Modifier.padding(vertical = 2.dp, horizontal = 4.dp),
-            color = MaterialTheme.colorScheme.onPrimary,
-            fontSize = (tamanio*0.5).sp,
-            overflow = TextOverflow.Ellipsis,
-            maxLines = 1,
-
-
-        )
+            Text(
+                text = cadena,
+                modifier = Modifier.padding(vertical = 2.dp, horizontal = 4.dp),
+                color = MaterialTheme.colorScheme.onPrimary,
+                fontSize = (tamanio * 0.5).sp,
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 1
+            )
+        }
     }
 }
 
@@ -215,14 +235,14 @@ fun ComponenteTarjetaPuntuacion(
     Column(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         modifier = Modifier
-            .background(color = MaterialTheme.colorScheme.secondary)
+            .background(color = MaterialTheme.colorScheme.primary)
             .padding(horizontal = 4.dp, vertical = 4.dp)
             .fillMaxWidth()) {
         Text(
             text = contenido.msjArriba,
             modifier = Modifier.padding(vertical = 2.dp, horizontal = 4.dp),
             fontSize = (tamanio * 0.5).sp,
-            color = MaterialTheme.colorScheme.onSecondary,
+            color = MaterialTheme.colorScheme.onPrimary,
             overflow = TextOverflow.Visible,
             maxLines = 1,
             textAlign = TextAlign.Left

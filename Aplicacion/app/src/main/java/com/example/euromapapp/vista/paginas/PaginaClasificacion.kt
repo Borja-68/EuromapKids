@@ -24,7 +24,7 @@ import com.example.euromapapp.componentes.DenegarBoton
 import com.example.euromapapp.viewModel.vm.PaginaClasificacion
 
 val tamanioCajaClasificacion=500
-val tamanioTextoClasificacion=25
+val tamanioTextoClasificacion=30
 @Composable
 fun PaginaClasificacion(
     idMapa: Int,

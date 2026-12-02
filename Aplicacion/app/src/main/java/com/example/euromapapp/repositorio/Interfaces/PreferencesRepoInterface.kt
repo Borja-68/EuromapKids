@@ -2,6 +2,8 @@ package com.example.euromapapp.repositorio.Interfaces
 
 import android.content.SharedPreferences
 import com.example.euromapapp.repositorio.DTO.PreferenceDTO
+import com.example.euromapapp.repositorio.ReposRetrofit.PreferencesRepo.Companion.IDIOMA_KEY
+import com.example.euromapapp.repositorio.ReposRetrofit.PreferencesRepo.Companion.MODO_OSCURO_KEY
 
 interface PreferencesRepoInterface {
     /**
@@ -34,6 +36,15 @@ interface PreferencesRepoInterface {
     fun setIdiomaYModo(
         idioma: String,
         modoOscuro: Boolean,
+        onSuccess: () -> Unit,
+        onError: () -> Unit
+    )
+     fun setIdioma(
+        idioma: String,
+        onSuccess: () -> Unit,
+        onError: () -> Unit
+    )
+     fun setCambioModoOscuro(
         onSuccess: () -> Unit,
         onError: () -> Unit
     )

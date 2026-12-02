@@ -50,7 +50,6 @@ fun PaginaRegistrarse(
     var posicionImagen by remember { mutableIntStateOf(0) }
     var posicionIdioma by remember { mutableIntStateOf(paginaSignUpUi.obtenerPosicionIdioma(main.getIdioma())) }
     val idioma = uiState.idiomas.get(posicionIdioma)
-    main.setIdioma(idioma)
 
     Box(
         Modifier
@@ -123,9 +122,11 @@ fun PaginaRegistrarse(
                     texto = paginaSignUpUi.obtenerString(nombre = "titulo_idioma", idioma = uiState.idiomas.get(posicionIdioma)),
                     accionBoton1 = {
                         posicionIdioma = paginaSignUpUi.idiomaAnterior(posicionIdioma)
+                        main.setIdioma(idioma)
                     },
                     accionBoton2 = {
                        posicionIdioma = paginaSignUpUi.idiomaSiguiente(posicionIdioma)
+                        main.setIdioma(idioma)
                     }
                 ))
 

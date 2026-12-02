@@ -75,10 +75,13 @@ fun EuromapNavGraph(navController: NavHostController, viewMain: MainViewModel) {
             val modoOscuroPrevio= remember {  viewMain.getModoOscuro()}
             val accionAtras = remember(navController, modoOscuroPrevio) {
                 {
-                    viewMain.setIdioma(idiomaPrevio)
-                    viewMain.setModoOscuroConcreto(modoPrevio = modoOscuroPrevio) {
-                        navController.navigate("login")
-                    }
+                    viewMain.setRegreso(
+                        modoPrevio = modoOscuroPrevio,
+                        idioma = idiomaPrevio,
+                        accion = { navController.navigate("login") }
+                    )
+
+
                 }
             }
 
@@ -99,10 +102,11 @@ fun EuromapNavGraph(navController: NavHostController, viewMain: MainViewModel) {
             val modoOscuroPrevio= remember {  viewMain.getModoOscuro()}
             val accionAtras = remember(navController, modoOscuroPrevio) {
                 {
-                    viewMain.setIdioma(idiomaPrevio)
-                    viewMain.setModoOscuroConcreto(modoPrevio = modoOscuroPrevio) {
-                        navController.navigate("perfil")
-                    }
+                    viewMain.setRegreso(
+                        modoPrevio = modoOscuroPrevio,
+                        idioma = idiomaPrevio,
+                        accion = {navController.navigate("perfil")}
+                    )
                 }
             }
 
