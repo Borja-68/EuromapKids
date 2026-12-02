@@ -24,7 +24,7 @@ public interface PuntuacionRepository extends JpaRepository<Puntuacion, Puntuaci
     @Query("select pun from Puntuacion pun join pun.mapaPuntuacion map join pun.usuarioPuntuacion usu where map.idMapa=:idMapa and usu.idUsuario=:idUsuario")
     Puntuacion obtenerPuntuacionExiste(@Param("idMapa") Integer idMapa, @Param("idUsuario") Integer idUsuario);
 
-    @Query("select new com.APIeuro.APIeuro.DTO.DatosClasificacionDTO(usu.nombreUsuario, pun.puntuacion, pun.tiempo) from Puntuacion pun join pun.mapaPuntuacion map join pun.usuarioPuntuacion usu where map.idMapa=:idMapa order by pun.puntuacion DESC, pun.tiempo ASC")
+    @Query("select new com.APIeuro.APIeuro.DTO.DatosClasificacionDTO(usu.nombreUsuario, pun.aciertos,pun.fallos, pun.tiempo) from Puntuacion pun join pun.mapaPuntuacion map join pun.usuarioPuntuacion usu where map.idMapa=:idMapa order by pun.puntuacion DESC, pun.tiempo ASC")
     List<DatosClasificacionDTO> listarPuntuacionesMapa(@Param("idMapa") Integer idMapa);
 
     @Query("select new com.APIeuro.APIeuro.DTO.PuntuacionPersonalDTO(pun.aciertos,pun.fallos,pun.tiempo,pun.puntuacion,pun.rango) from Puntuacion pun join pun.mapaPuntuacion map join pun.usuarioPuntuacion usu where map.idMapa=:idMapa and usu.idUsuario=:idUsuario")

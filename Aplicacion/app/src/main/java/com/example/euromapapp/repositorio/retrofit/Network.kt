@@ -1,6 +1,7 @@
 package com.example.euromapapp.repositorio.retrofit
 
 import com.example.euromapapp.repositorio.retro.CambioDatosYPerfilRepo
+import com.example.euromapapp.repositorio.retro.ClasificacionRepo
 import com.example.euromapapp.repositorio.retro.InicioYregistroInterfazRepo
 import com.example.euromapapp.repositorio.retro.JuegoRepo
 import com.example.euromapapp.repositorio.retro.PrincipalInterfazRepo
@@ -22,6 +23,7 @@ object Network {
     val Principal: PrincipalInterfazRepo = retrofit.create(PrincipalInterfazRepo::class.java)
     val SeleccionNivel: SeleccionNivelInterfazRepo = retrofit.create(SeleccionNivelInterfazRepo::class.java)
     val Juego: JuegoRepo = retrofit.create(JuegoRepo::class.java)
+    val Clasificacion: ClasificacionRepo = retrofit.create(ClasificacionRepo::class.java)
 
 
 

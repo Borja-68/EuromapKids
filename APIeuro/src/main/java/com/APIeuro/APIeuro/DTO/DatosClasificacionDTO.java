@@ -11,6 +11,8 @@ import java.time.LocalTime;
 @NoArgsConstructor
 public class DatosClasificacionDTO {
    private String nombreUsuario;
-   private Integer puntuacion;
+   private Integer aciertos;
+   private Integer fallos;
    private long tiempo;
+
 }

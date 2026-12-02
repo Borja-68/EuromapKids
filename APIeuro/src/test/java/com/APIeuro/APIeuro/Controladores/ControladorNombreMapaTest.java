@@ -79,7 +79,7 @@ class ControladorNombreMapaTest {
         when(nombres.idMapaExiste(5, "en")).thenReturn(true);
         when(nombres.obtenerNombreDelMapa(5, "en")).thenReturn("Spain");
         var respuesta = controlador.obtenerNombreMapa(5, "en");
-        assertEquals(409, respuesta.getStatusCode().value());
+        assertEquals(200, respuesta.getStatusCode().value());
         assertEquals("Spain", respuesta.getBody());
     }
 }

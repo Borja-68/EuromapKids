@@ -70,7 +70,7 @@ fun ComponenteListaTarjetasVerticalClasificacion(
 
     Box(
         Modifier.background(
-            MaterialTheme.colorScheme.primary,
+            MaterialTheme.colorScheme.onBackground,
             RoundedCornerShape(8.dp)
         )
     ) {
@@ -84,7 +84,10 @@ fun ComponenteListaTarjetasVerticalClasificacion(
         )
         {
             items(tipos) { tipos ->
-                ComponenteTarjetaClasificacion(tipos, tamanio=tamanio)
+                ComponenteTarjetaClasificacion(
+                    tipos,
+                    tamanio=tamanio
+                )
             }
         }
     }
@@ -109,6 +112,7 @@ fun ComponenteListaTarjetasVerticalPerfil(
 
         LazyColumn(
             modifier = Modifier
+                .background(MaterialTheme.colorScheme.onBackground)
                 .padding(all = (tamanio/2.5 ).dp)
                 .fillMaxWidth()
                 .height(height = tamanioCaja.dp),
@@ -116,7 +120,10 @@ fun ComponenteListaTarjetasVerticalPerfil(
         )
         {
             items(tipos) { tipos ->
-                ComponenteTarjetaHorizontalPersonal(tipos,tamanio=tamanio)
+                ComponenteTarjetaHorizontalPersonal(
+                    tipos,
+                    tamanio=tamanio
+                )
             }
         }
     }

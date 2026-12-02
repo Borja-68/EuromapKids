@@ -94,7 +94,7 @@ fun ComponenteTarjetaHorizontalPersonal(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .background(color = MaterialTheme.colorScheme.secondary)
+            .background(color = MaterialTheme.colorScheme.primary)
             .padding(horizontal = 4.dp, vertical = 4.dp)
             .fillMaxWidth()
     ) {
@@ -104,7 +104,7 @@ fun ComponenteTarjetaHorizontalPersonal(
                 text = cadenaMapa,
                 modifier = Modifier.padding(vertical = 2.dp, horizontal = 4.dp),
                 fontSize = (tamanio * 0.5).sp,
-                color = MaterialTheme.colorScheme.onSecondary,
+                color = MaterialTheme.colorScheme.onPrimary,
                 overflow = TextOverflow.Ellipsis,
                 maxLines = 1
 
@@ -181,7 +181,7 @@ fun ComponenteTarjetaClasificacion(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .background(color = MaterialTheme.colorScheme.secondary)
+            .background(color = MaterialTheme.colorScheme.primary)
             .padding(horizontal = 4.dp, vertical = 4.dp)
             .height(height = (tamanio * 1.25).dp)
             .fillMaxWidth()
@@ -190,7 +190,7 @@ fun ComponenteTarjetaClasificacion(
         Text(
             text = cadena,
             modifier = Modifier.padding(vertical = 2.dp, horizontal = 4.dp),
-            color = MaterialTheme.colorScheme.onSecondary,
+            color = MaterialTheme.colorScheme.onPrimary,
             fontSize = (tamanio*0.5).sp,
             overflow = TextOverflow.Ellipsis,
             maxLines = 1,

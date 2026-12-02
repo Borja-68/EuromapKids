@@ -81,11 +81,15 @@ public class ControladorPuntuacion {
         if(!servicioMapa.idExiste(idMapa)) return ResponseEntity.status(HttpStatus.CONFLICT).body(new ArrayList<>());
         List<DatosClasificacionDTO>puntuaciones =servicioPuntuacion.obtenerClasificacion(idMapa);
         List<DatosClasificacionDTOEnvio>clasificacion=new ArrayList<>();
-        for(DatosClasificacionDTO puntuacion : puntuaciones){
-            clasificacion.add(new DatosClasificacionDTOEnvio(puntuacion.getNombreUsuario(),
-                    puntuacion.getPuntuacion(),
-                    servicioPuntuacion.formatoTiempo(puntuacion.getTiempo())
-                   ));
+        for(int i=0 ; i<puntuaciones.size() ; i++){
+            clasificacion.add(
+                    new DatosClasificacionDTOEnvio(
+                        i+1,
+                        puntuaciones.get(i).getNombreUsuario(),
+                            puntuaciones.get(i).getAciertos()+"/"+(puntuaciones.get(i).getFallos() + puntuaciones.get(i).getAciertos()),
+                        servicioPuntuacion.formatoTiempo(puntuaciones.get(i).getTiempo())
+                    )
+            );
         }
         return ResponseEntity.status(HttpStatus.OK).body(clasificacion);
     }

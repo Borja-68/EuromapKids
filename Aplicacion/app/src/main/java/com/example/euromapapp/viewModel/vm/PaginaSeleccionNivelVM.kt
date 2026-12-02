@@ -28,18 +28,21 @@ class PaginaSeleccionNivelVM(application: Application) : AndroidViewModel(applic
 
     val repo= ObjetoSeleccionNivelRepo.repo
 
-    fun cargar(tipo: String){
+    fun cargar(tipo: String, onSuccess: ()-> Unit){
         val usuario= usuarioActual.getUsuario()
         repo.obtenerTiposMapa(
             authorization = usuario!!.fwt,
             tipo = tipo,
             onSuccess = {lista->
-                _uiState.value = _uiState.value.copy(mapas = lista.map {mapa->
-                    DatosSelccionNivel(
-                        idMapa = mapa.idMapa,
-                        imagen = decodificarImagen(mapa.imagen)
-                    )
-                })
+                _uiState.value = _uiState.value.copy(
+                    mapas = lista.map {mapa->
+                        DatosSelccionNivel(
+                            idMapa = mapa.idMapa,
+                            imagen = decodificarImagen(mapa.imagen)
+                        )
+                    }
+                )
+                onSuccess()
             },
             onError = { Log.e("Crear", it) }
             )

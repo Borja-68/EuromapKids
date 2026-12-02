@@ -26,7 +26,7 @@ object Routes {
     const val paginaCambioDatos = "cambio"
     const val paginaSeleccionNivel = "seleccionNivel/{tipoMapa}/{idMapa}"
     const val paginaJuego = "juego/{idMapa}/{tipoMapa}"
-    const val paginaClasificacion = "paginaClasificacion/{idMapa}/{tipoMapa}"
+    const val paginaClasificacion = "paginaClasificacion/{idMapa}/{tipoMapa}/{nombreMapa}"
 }
 
 /**
@@ -157,8 +157,8 @@ fun EuromapNavGraph(navController: NavHostController, viewMain: MainViewModel) {
                 accionClickImagen = {idMapa,tipoMapa->
                     navController.navigate("juego/$idMapa/$tipoMapa")
                 },
-                onClickClasificacion = {idMapa,tipoMapa ->
-                    navController.navigate("paginaClasificacion/$idMapa/$tipoMapa")
+                onClickClasificacion = {idMapa,tipoMapa,nombreMapa ->
+                    navController.navigate("paginaClasificacion/$idMapa/$tipoMapa/$nombreMapa")
                 })
         }
 
@@ -192,11 +192,13 @@ fun EuromapNavGraph(navController: NavHostController, viewMain: MainViewModel) {
         composable(
             route = Routes.paginaClasificacion,
             arguments = listOf(navArgument("idMapa") { type = NavType.IntType },
-                navArgument("tipoMapa") {type = NavType.StringType}
+                navArgument("tipoMapa") {type = NavType.StringType},
+                navArgument("nombreMapa") {type = NavType.StringType}
             )
         ) {backStackEntry ->
             val idMapa = backStackEntry.arguments?.getInt("idMapa") ?: return@composable
             val tipoMapa = backStackEntry.arguments?.getString("tipoMapa") ?: return@composable
+            val nombreMapa = backStackEntry.arguments?.getString("nombreMapa") ?: return@composable
             val accionAtras = remember(navController, tipoMapa, idMapa) {
                 { navController.navigate("seleccionNivel/$tipoMapa/$idMapa") }
             }
@@ -206,7 +208,9 @@ fun EuromapNavGraph(navController: NavHostController, viewMain: MainViewModel) {
             viewMain.setAccionRegreso(accionAtras)
             viewMain.setMensaje("titulo_clasificacion")
 
-            PaginaClasificacion()
+            PaginaClasificacion(
+                idMapa= idMapa,
+                nombreMapa= nombreMapa)
         }
 
     }

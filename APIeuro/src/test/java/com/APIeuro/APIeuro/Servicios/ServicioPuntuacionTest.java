@@ -26,4 +26,5 @@ class ServicioPuntuacionTest {
     @Test void obtenerTotalDevuelveAciertosSobreRespuestasTotales() {
         assertEquals("6/10", servicio.obtenerTotal(6, 4));
     }
+
 }

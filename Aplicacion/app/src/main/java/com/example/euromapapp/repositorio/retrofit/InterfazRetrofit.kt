@@ -3,6 +3,7 @@ package com.example.euromapapp.repositorio.retro
 import com.example.euromapapp.repositorio.DTO.CreaPuntuacionDTO
 import com.example.euromapapp.repositorio.DTO.CreaUsuarioDTO
 import com.example.euromapapp.repositorio.DTO.DatosACambiarDTO
+import com.example.euromapapp.repositorio.DTO.DatosClasificacionDTOEnvio
 import com.example.euromapapp.repositorio.DTO.DatosUsuarioDTO
 import com.example.euromapapp.repositorio.DTO.InicioSesionDTO
 import com.example.euromapapp.repositorio.DTO.ModificaUsuarioDTO
@@ -74,3 +75,8 @@ interface JuegoRepo{
     fun modificarPuntuacion(@Header("Authorization") authorization: String,@Body dto: CreaPuntuacionDTO): Call<String>
 }
 
+interface ClasificacionRepo{
+    @GET("/euroAPI/puntuacion/{idMapa}")
+    fun obtenerClasificacion(@Header("Authorization") authorization: String,@Path("idMapa") idMapa: Int): Call<List<DatosClasificacionDTOEnvio>>
+
+  }

@@ -40,14 +40,18 @@ fun PaginaSeleccionNivel(
     idMapa: Int =0,
     paginaSeleccionNivelUi : PaginaSeleccionNivelVM = viewModel(),
     accionClickImagen: (Int,String) -> Unit={_, _ ->},
-    onClickClasificacion: (Int,String)-> Unit={_, _ ->}
+    onClickClasificacion: (Int,String,String)-> Unit={_, _ ,_->}
 ) {
+
+    var posicionMapa by remember { mutableIntStateOf(0)  }
     LaunchedEffect(paginaSeleccionNivelUi) {
-        paginaSeleccionNivelUi.cargar(tipo = tipo)
+        paginaSeleccionNivelUi.cargar(
+            tipo = tipo,
+            onSuccess = {posicionMapa=paginaSeleccionNivelUi.obtenerPosicionMapaId(mapaId = idMapa)}
+            )
     }
     var inicio= true
     val uiState by paginaSeleccionNivelUi.uiState.collectAsState()
-    var posicionMapa by remember { mutableIntStateOf(paginaSeleccionNivelUi.obtenerPosicionMapaId(mapaId = idMapa))  }
 
         if(inicio) {
             paginaSeleccionNivelUi.obtenerNombre(
@@ -128,7 +132,8 @@ fun PaginaSeleccionNivel(
                         accionClasificacion = {
                             onClickClasificacion(
                                 uiState.mapas.get(posicionMapa).idMapa,
-                                tipo
+                                tipo,
+                                uiState.nombreMapa
                             )
                         },
                         habilitado = true

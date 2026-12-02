@@ -8,7 +8,8 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class DatosClasificacionDTOEnvio {
+    private Integer posicion;
     private String nombreUsuario;
-    private Integer puntuacion;
+    private String resultado;
     private String tiempo;
 }

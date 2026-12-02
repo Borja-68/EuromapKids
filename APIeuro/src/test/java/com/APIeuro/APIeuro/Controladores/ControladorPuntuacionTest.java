@@ -104,15 +104,16 @@ class ControladorPuntuacionTest {
     }
 
     @Test void obtenerClasificacionDevuelveElServicioConTiempoFormateado() {
-        List<DatosClasificacionDTO> datos = List.of(new DatosClasificacionDTO("ana", 600, 125000));
+        List<DatosClasificacionDTO> datos = List.of(new DatosClasificacionDTO("ana", 6, 4, 125000));
         when(mapas.idExiste(5)).thenReturn(true);
         when(puntuaciones.obtenerClasificacion(5)).thenReturn(datos);
         when(puntuaciones.formatoTiempo(125000)).thenReturn("2.0:5.0:0");
         var respuesta = controlador.obtenerClasificacion(5);
         assertEquals(200, respuesta.getStatusCode().value());
         assertEquals(1, respuesta.getBody().size());
+        assertEquals(1, respuesta.getBody().get(0).getPosicion());
         assertEquals("ana", respuesta.getBody().get(0).getNombreUsuario());
-        assertEquals(600, respuesta.getBody().get(0).getPuntuacion());
+        assertEquals("6/10", respuesta.getBody().get(0).getResultado());
         assertEquals("2.0:5.0:0", respuesta.getBody().get(0).getTiempo());
     }
 

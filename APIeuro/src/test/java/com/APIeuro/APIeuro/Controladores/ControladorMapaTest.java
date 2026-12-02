@@ -57,7 +57,7 @@ class ControladorMapaTest {
         List<TipoMapaDTO> mapas = List.of(new TipoMapaDTO(4, new byte[]{1}));
         when(servicio.obtenerMapasPorTipo("Europa")).thenReturn(mapas);
         var respuesta = controlador.obtenerMapasTipo("Europa");
-        assertEquals(409, respuesta.getStatusCode().value());
+        assertEquals(200, respuesta.getStatusCode().value());
         assertSame(mapas, respuesta.getBody());
     }
 
