@@ -63,6 +63,9 @@ fun ComponenteListaTarjetasVerticalTipos(
 
 @Composable
 fun ComponenteListaTarjetasVerticalClasificacion(
+    msjNombre: String,
+    msjAciertos: String,
+    msjTiempo: String,
     tipos: List<TarjetaClasificacion>,
     tamanioCaja: Int = 250,
     tamanio: Int = 20
@@ -85,7 +88,10 @@ fun ComponenteListaTarjetasVerticalClasificacion(
         {
             items(tipos) { tipos ->
                 ComponenteTarjetaClasificacion(
-                    tipos,
+                    msjNombre = msjNombre,
+                    msjAciertos = msjAciertos,
+                    msjTiempo = msjTiempo,
+                    contenido= tipos,
                     tamanio=tamanio
                 )
             }

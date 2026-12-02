@@ -2,9 +2,11 @@ package com.example.euromapapp.componentes
 
 import android.webkit.WebView
 import android.webkit.JavascriptInterface
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 
 @Composable
@@ -16,10 +18,14 @@ fun ComponenteMapaInteractivo(
     onIncorrectas: (Int) -> Unit = {},
     onTiempoFinalizado: (Long) -> Unit = {}
 ) {
-    val pageKey = "$idioma|$mapaNombre"
-    val latestOnCorrectas = rememberUpdatedState(onCorrectas)
-    val latestOnIncorrectas = rememberUpdatedState(onIncorrectas)
-    val latestOnTiempoFinalizado = rememberUpdatedState(onTiempoFinalizado)
+    val fondo = MaterialTheme.colorScheme.background.toArgb()
+    val fondoHexadecimal = "#%06X".format(0xFFFFFF and fondo)
+    val principalHexadecimal = "#%06X".format(0xFFFFFF and MaterialTheme.colorScheme.primary.toArgb())
+    val onPrincipalHexadecimal = "#%06X".format(0xFFFFFF and MaterialTheme.colorScheme.onPrimary.toArgb())
+    val datosHtml = "$idioma|$mapaNombre|$fondoHexadecimal|$principalHexadecimal|$onPrincipalHexadecimal"
+    val correctas = rememberUpdatedState(onCorrectas)
+    val incorrectas = rememberUpdatedState(onIncorrectas)
+    val tiempo = rememberUpdatedState(onTiempoFinalizado)
 
     AndroidView(
         modifier = modifier,
@@ -27,38 +33,49 @@ fun ComponenteMapaInteractivo(
             WebView(context).apply {
                 settings.javaScriptEnabled = true
                 settings.allowFileAccess = true
+                setBackgroundColor(fondo)
                 addJavascriptInterface(object {
                     @JavascriptInterface
                     fun onCorrectas(total: Int) {
-                        post { latestOnCorrectas.value(total) }
+                        post { correctas.value(total) }
                     }
 
                     @JavascriptInterface
                     fun onIncorrectas(total: Int) {
-                        post { latestOnIncorrectas.value(total) }
+                        post { incorrectas.value(total) }
                     }
 
                     @JavascriptInterface
                     fun onTiempoFinalizado(tiempoMs: Long) {
-                        post { latestOnTiempoFinalizado.value(tiempoMs) }
+                        post { tiempo.value(tiempoMs) }
                     }
                 }, "AndroidBridge")
-                loadMapPage(this, context.assets, idioma, mapaNombre, pageKey)
+                cargarPagina(
+                    this, context.assets, idioma, mapaNombre,
+                    fondoHexadecimal, principalHexadecimal, onPrincipalHexadecimal, datosHtml
+                )
             }
         },
         update = { webView ->
-            if (webView.tag != pageKey) {
-                loadMapPage(webView, webView.context.assets, idioma, mapaNombre, pageKey)
+            if (webView.tag != datosHtml) {
+                webView.setBackgroundColor(fondo)
+                cargarPagina(
+                    webView, webView.context.assets, idioma, mapaNombre,
+                    fondoHexadecimal, principalHexadecimal, onPrincipalHexadecimal, datosHtml
+                )
             }
         }
     )
 }
 
-private fun loadMapPage(
+private fun cargarPagina(
     webView: WebView,
     assets: android.content.res.AssetManager,
     idioma: String,
     mapaNombre: String,
+    backgroundCss: String,
+    primaryCss: String,
+    onPrimaryCss: String,
     pageKey: String
 ) {
     val pagina = assets.open("componentes_juego/baseMapa.html")
@@ -71,6 +88,21 @@ private fun loadMapPage(
         .replace("<!--MAP_SVG-->", svg)
         .replace("<!--MAP_JSON-->", json)
         .replace("<!--MAP_LANG-->", idioma)
+        .replace(
+            "</head>",
+            """<style>
+                html, body { background-color: $backgroundCss !important; }
+                #timer-box, #info-box {
+                    background-color: $primaryCss !important;
+                    color: $onPrimaryCss !important;
+                }
+                #timer-box {
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+                }
+            </style></head>""".trimIndent()
+        )
 
     webView.tag = pageKey
     webView.loadDataWithBaseURL(

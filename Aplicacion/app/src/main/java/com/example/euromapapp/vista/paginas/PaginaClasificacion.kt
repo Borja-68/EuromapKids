@@ -27,6 +27,7 @@ val tamanioCajaClasificacion=500
 val tamanioTextoClasificacion=30
 @Composable
 fun PaginaClasificacion(
+    idioma: String,
     idMapa: Int,
     nombreMapa: String,
     paginaClasificacionUi : PaginaClasificacion = viewModel(),
@@ -52,6 +53,9 @@ fun PaginaClasificacion(
         ) {
             ComponenteTitulo(titulo = nombreMapa)
             ComponenteListaTarjetasVerticalClasificacion(
+                msjNombre = paginaClasificacionUi.obtenerString("msj_nombre",idioma),
+                msjAciertos = paginaClasificacionUi.obtenerString("msj_aciertos",idioma),
+                msjTiempo = paginaClasificacionUi.obtenerString("msj_tiempo",idioma),
                 tipos = uiState.clasificacion,
                 tamanioCaja = tamanioCajaClasificacion,
                 tamanio = tamanioTextoClasificacion)
@@ -64,5 +68,5 @@ fun PaginaClasificacion(
 @Preview(showSystemUi = true)
 @Composable
 fun PaginaClasificacionPreview() {
-    PaginaClasificacion(idMapa = 4, nombreMapa = "a")
+    PaginaClasificacion(idioma = "es", idMapa = 4, nombreMapa = "a")
 }

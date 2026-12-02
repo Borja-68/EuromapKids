@@ -213,6 +213,7 @@ fun EuromapNavGraph(navController: NavHostController, viewMain: MainViewModel) {
             viewMain.setMensaje("titulo_clasificacion")
 
             PaginaClasificacion(
+                idioma = viewMain.getIdioma(),
                 idMapa= idMapa,
                 nombreMapa= nombreMapa)
         }

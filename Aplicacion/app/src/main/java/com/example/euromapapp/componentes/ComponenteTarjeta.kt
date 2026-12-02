@@ -174,13 +174,16 @@ fun ComponenteTarjetaHorizontalPrincipal(
 
 @Composable
 fun ComponenteTarjetaClasificacion(
+    msjNombre: String,
+    msjAciertos: String,
+    msjTiempo: String,
     contenido: TarjetaClasificacion,
     tamanio: Int = 40
 ) {
-    val cadenaSuperior="    Nombre: "+contenido.nombreUsuario
+    val cadenaSuperior="    $msjNombre: "+contenido.nombreUsuario
     val cadena=
-            "    Aciertos: "+contenido.aciertos+
-            "    Tiempo: "+contenido.tiempo
+            "    $msjAciertos: "+contenido.aciertos+
+            "    $msjTiempo: "+contenido.tiempo
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
