@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -53,7 +52,7 @@ fun PaginaSeleccionNivel(
     }
     var inicio= true
     val uiState by paginaSeleccionNivelUi.uiState.collectAsState()
-
+    var bloquear=false
         if(inicio) {
             paginaSeleccionNivelUi.obtenerNombre(
                 idMapa = uiState.mapas.get(posicionMapa).idMapa,
@@ -62,9 +61,9 @@ fun PaginaSeleccionNivel(
             paginaSeleccionNivelUi.obtenerPuntuacion(
                 idMapa = uiState.mapas.get(posicionMapa).idMapa
             )
+            bloquear= paginaSeleccionNivelUi.existeMapa(uiState.mapas.get(posicionMapa).idMapa)
             inicio=false
         }
-
     Box(
         Modifier
             .fillMaxSize()
@@ -79,6 +78,7 @@ fun PaginaSeleccionNivel(
 
         ) {
             ComponenteImagenMapaSeleccion(
+                    noBloqueado=bloquear,
                     datos = DatosComponenteImagenMapaSeleccion(
                     modifier = Modifier,
                     imagen = uiState.mapas.get(posicionMapa).imagen,
@@ -87,6 +87,7 @@ fun PaginaSeleccionNivel(
                     posicion = posicionMapa,
                     onAnterior = {
                         posicionMapa = paginaSeleccionNivelUi.mapaAnterior(posicionMapa)
+                        bloquear= paginaSeleccionNivelUi.existeMapa(uiState.mapas.get(posicionMapa).idMapa)
                         paginaSeleccionNivelUi.obtenerNombre(
                             idMapa = uiState.mapas.get(posicionMapa).idMapa,
                             idioma = idioma
@@ -95,6 +96,7 @@ fun PaginaSeleccionNivel(
                     },
                     onSiguiente = {
                         posicionMapa= paginaSeleccionNivelUi.mapaSiguiente(posicionMapa)
+                        bloquear= paginaSeleccionNivelUi.existeMapa(uiState.mapas.get(posicionMapa).idMapa)
                         paginaSeleccionNivelUi.obtenerNombre(
                             idMapa = uiState.mapas.get(posicionMapa).idMapa,
                             idioma = idioma
@@ -117,6 +119,7 @@ fun PaginaSeleccionNivel(
                 tamanio = tamanioPuntuacionMapaSeleccion)
 
                 BotonesClasificacionJugar(
+                    noBloqueado=bloquear,
                     datos = DatosBotonDobleClasificacionJugar(
                         modifier = Modifier,
                         msjJugar = paginaSeleccionNivelUi.obtenerString("boton_juego", idioma),

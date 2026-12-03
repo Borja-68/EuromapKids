@@ -41,33 +41,14 @@ data class PaginaSeleccionNivelUiState(
 
 data class PaginaClasificacionUiState(
     val nombremapa: String = "NombreMapa",
-    var clasificacion: List<TarjetaClasificacion> = listOf(
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        TarjetaClasificacion(posicion = 1, nombreUsuario = "as", aciertos = "10/10", tiempo= "200"),
-        )
+    var clasificacion: List<TarjetaClasificacion> = listOf()
 )
 
 data class PaginaPerfilUiState(
     val imagenPerfil: ByteArray = byteArrayOf(),
     val nombreUsuario: String="aitana",
     val correoUsuario: String="aitana@gmail.com",
-    val tarjetasUsuario: List<PuntuacionesDTO> = listOf(PuntuacionesDTO(rango = 'A', aciertos = "7/10", nombreMapa = "asa", tipo = "es", tiempo = "10:10:10"),
-        PuntuacionesDTO(rango = 'A', aciertos = "7/10", nombreMapa = "asa", tipo = "es", tiempo = "10:10:10"),
-        PuntuacionesDTO(rango = 'A', aciertos = "7/10", nombreMapa = "asa", tipo = "es", tiempo = "10:10:10"),
-        PuntuacionesDTO(rango = 'A', aciertos = "7/10", nombreMapa = "asa", tipo = "es", tiempo = "10:10:10"),
-        PuntuacionesDTO(rango = 'A', aciertos = "7/10", nombreMapa = "asa", tipo = "es", tiempo = "10:10:10"),
-        PuntuacionesDTO(rango = 'A', aciertos = "7/10", nombreMapa = "asa", tipo = "es", tiempo = "10:10:10"),
-        PuntuacionesDTO(rango = 'A', aciertos = "7/10", nombreMapa = "asa", tipo = "es", tiempo = "10:10:10"),
-        PuntuacionesDTO(rango = 'A', aciertos = "7/10", nombreMapa = "asa", tipo = "es", tiempo = "10:10:10"),
-        )
+    val tarjetasUsuario: List<PuntuacionesDTO> = listOf()
 )
 
 data class TarjetaDatosPerfilUiState(

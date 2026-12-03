@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +43,7 @@ data class DatosComponenteImagenMapaSeleccion(
 /** Tarjeta de selección con imagen local, controles superpuestos, título e indicadores. */
 @Composable
 fun ComponenteImagenMapaSeleccion(
+    noBloqueado: Boolean =false,
     datos: DatosComponenteImagenMapaSeleccion
 ) {
 
@@ -63,6 +65,19 @@ fun ComponenteImagenMapaSeleccion(
                 contentScale = ContentScale.Crop,
                 forma = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
             )
+
+            if (!noBloqueado) {
+                Icon(
+                    imageVector = Icons.Default.Lock,
+                    contentDescription = "Mapa bloqueado",
+                    tint = Color.White,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .size(56.dp)
+                        .background(Color.Black.copy(alpha = 0.55f), CircleShape)
+                        .padding(12.dp)
+                )
+            }
 
             IconButton(
                 onClick = datos.onAnterior,

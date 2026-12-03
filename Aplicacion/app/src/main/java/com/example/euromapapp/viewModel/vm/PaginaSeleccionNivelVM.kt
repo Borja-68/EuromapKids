@@ -109,4 +109,11 @@ class PaginaSeleccionNivelVM(application: Application) : AndroidViewModel(applic
             }
         )
     }
+
+    fun existeMapa(numero: Int): Boolean {
+        val nombreArchivo = "mp_${numero}.json"
+        return context.assets
+            .list("datos_mapas/jsons")
+            ?.contains(nombreArchivo) == true
+    }
 }

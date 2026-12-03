@@ -48,7 +48,7 @@ fun PaginaPrincipal(
                 TarjetaPrincipal(
                     msjNombreTipo = paginaPrincipalUi.obtenerString("titulo_tipomapa_"+it.lowercase(), idioma),
                     msjInferior = paginaPrincipalUi.obtenerString("submsj_tipo",idioma),
-                    accion = {onItemClick("politicos",0)},
+                    accion = {onItemClick(it,0)},
                     imagen = R.drawable.icono_mapa,
                     colorImagen = MaterialTheme.colorScheme.tertiary
                 )

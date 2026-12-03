@@ -21,7 +21,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -309,9 +308,16 @@ fun BotonesDobleAceptarColumna(datosBotones: DatosBotonDoble) {
 /** Fila de acciones inferior para la selección de mapa. */
 @Composable
 fun BotonesClasificacionJugar(
+    noBloqueado: Boolean= false,
     datos: DatosBotonDobleClasificacionJugar
 ) {
+    var colorContenedor= MaterialTheme.colorScheme.secondary
+    var colorTexto= MaterialTheme.colorScheme.onSecondary
 
+    if(!noBloqueado){
+        colorContenedor= MaterialTheme.colorScheme.primary
+        colorTexto= MaterialTheme.colorScheme.onPrimary
+    }
     Row(
         modifier = datos.modifier
             .fillMaxWidth()
@@ -320,39 +326,47 @@ fun BotonesClasificacionJugar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         OutlinedButton(
-            onClick = datos.accionClasificacion,
+            onClick = {if(noBloqueado) datos.accionClasificacion() },
             enabled = datos.habilitado,
-            modifier = Modifier.weight(1.25f).height(72.dp),
+            modifier = Modifier
+                .weight(1.25f)
+                .height(72.dp),
             shape = CircleShape,
             border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.secondary),
             colors = ButtonDefaults.outlinedButtonColors(
-                containerColor = MaterialTheme.colorScheme.secondary,
-                contentColor = MaterialTheme.colorScheme.onSecondary
+                containerColor = colorContenedor,
+                contentColor = colorTexto
             )
         ) {
             Icon(Icons.Default.BarChart, contentDescription = null)
             Text(
                 text = datos.msjClasificacion,
-                modifier = Modifier.weight(1f).padding(start = 8.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 8.dp),
                 fontSize = 15.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
         Button(
-            onClick = datos.accionJugar,
+            onClick = { if(noBloqueado)datos.accionJugar() },
             enabled = datos.habilitado,
-            modifier = Modifier.weight(1f).height(72.dp),
+            modifier = Modifier
+                .weight(1f)
+                .height(72.dp),
             shape = CircleShape,
             colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.secondary,
-                contentColor = MaterialTheme.colorScheme.onSecondary
+                containerColor = colorContenedor,
+                contentColor = colorTexto
             )
         ) {
             Icon(Icons.Default.PlayArrow, contentDescription = null)
             Text(
                 text = datos.msjJugar,
-                modifier = Modifier.weight(1f).padding(start = 8.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 8.dp),
                 fontSize = 15.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
