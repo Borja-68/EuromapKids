@@ -1,5 +1,6 @@
 package com.example.euromapapp.componentes
 
+import android.graphics.drawable.Icon
 import android.util.Log
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -46,7 +47,12 @@ fun ComponenteTopBar(
     accionPerfil: () -> Unit={Log.e("Testeo","perfil cliqueada")}
 ) {
     TopAppBar(
-        title = { Text(text = title, textAlign = TextAlign.Center) },
+        title = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ComponenteImagenLocal(R.drawable.icono_app)
+                Text(text = title, textAlign = TextAlign.Center)
+            }
+        },
         actions = {
 
             IconButton(onClick = accionPerfil) {
