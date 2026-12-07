@@ -161,7 +161,8 @@ fun BotonesDobleAceptarLinea(datosBotones: DatosBotonDoble) {
 
 /**
  * creación en linea de dos botones con un texto en el centro,
- * tendrán el mismo tamaño los dos en base al espacio disponible
+ * tendrán el mismo tamaño los dos en base al espacio disponible,
+ * al hacer click en los botones, dependiendo de el boton, el contenido de la lista avanzará o retrocederá
  */
 @Composable
 fun BotonesDobleAvanzarLineaTexto(datosBotones: DatosBotonDoblePasaTexto) {
@@ -199,48 +200,11 @@ fun BotonesDobleAvanzarLineaTexto(datosBotones: DatosBotonDoblePasaTexto) {
     }
 }
 
-
 /**
- * creación en linea de dos botones con un texto en el centro,
- * tendrán el mismo tamaño los dos en base al espacio disponible
- */
-@Composable
-fun BotonesDobleAvanzarNivel(datosBotones: DatosBotonDoblePasaNivel) {
-    Row(
-        modifier = Modifier
-            .padding(vertical = 8.dp, horizontal = 8.dp)
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        Box(
-            modifier = Modifier.weight(0.5f)
-        ) {
-            AvanzarBoton(
-                datosBotones.msjBot1, Modifier
-                    .padding(horizontal = 8.dp)
-                    .fillMaxWidth(),
-                tamanioTexto = datosBotones.tamanioTexto,
-                accion = datosBotones.accionBoton1
-            )
-        }
-
-        Box(
-            modifier = Modifier.weight(0.5f)
-        ) {
-            AvanzarBoton(
-                datosBotones.msjBot2, Modifier
-                    .padding(horizontal = 8.dp)
-                    .fillMaxWidth(),
-                tamanioTexto = datosBotones.tamanioTexto,
-                accion = datosBotones.accionBoton2
-            )
-        }
-    }
-}
-
-/**
- * creación en linea de dos botones con un texto en el centro,
- * tendrán el mismo tamaño los dos en base al espacio disponible
+ * creación en linea de dos botones con una imagen en el centro,
+ * tendrán el mismo tamaño los dos en base al espacio disponible,
+ * al hacer click en los botones, dependiendo de el boton,
+ * el contenido de la lista de imagenes avanzará o retrocederá
  */
 @Composable
 fun BotonesDobleAvanzarLineaImagen(datosBotones: DatosBotonDoblePasaImagen) {

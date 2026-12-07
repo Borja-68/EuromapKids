@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -18,15 +17,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.euromapapp.R
 import com.example.euromapapp.componentes.AceptarBoton
 import com.example.euromapapp.componentes.ComponenteImagenRedondeadaBase
-import com.example.euromapapp.componentes.ComponenteImagenRedondeadaLocal
 import com.example.euromapapp.componentes.ComponenteListaTarjetasVerticalPerfil
 import com.example.euromapapp.componentes.ComponenteTitulo
-import com.example.euromapapp.componentes.DenegarBoton
 import com.example.euromapapp.viewModel.vm.PaginaPerfilVM
-import com.example.euromapapp.viewModel.vm.PaginaPrincipalVM
 
 val tamanioImagenPerfil=150
 val tamanioTarjetaPerfil=30
@@ -66,7 +61,7 @@ fun PaginaPerfil(
                 accion = accionCambioDatos
             )
             ComponenteListaTarjetasVerticalPerfil(
-                tipos = uiState.tarjetasUsuario.map {
+                puntuaciones = uiState.tarjetasUsuario.map {
                     TarjetaResultadoPerfil(
                     msjAciertos = paginaPerfilUi.obtenerString("msj_aciertos",idioma),
                     msjTiempo = paginaPerfilUi.obtenerString("msj_tiempo",idioma),

@@ -40,7 +40,11 @@ data class DatosComponenteImagenMapaSeleccion(
    val modifier: Modifier = Modifier
 )
 
-/** Tarjeta de selección con imagen local, controles superpuestos, título e indicadores. */
+/**
+ *  Componente para se leccionar niveles, permite ir cambiando entre niveles con flechas laterales
+ *  @param noBloqueado indica si encima de el mapa aparece un icono de candado o no, para indicar que no esta disponible
+ *  @param datos contiene los datos a usar, pero principalmente la imagen a mostrar, su nombre, y la posición que se indica debajo de la imagen
+ */
 @Composable
 fun ComponenteImagenMapaSeleccion(
     noBloqueado: Boolean =false,

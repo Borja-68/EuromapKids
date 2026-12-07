@@ -61,7 +61,7 @@ fun ComponenteImagen(
 /**
  * Crea una imagen de la id de la imagen que se le pase
  * @param id la imagen que se quiere que aparezca del api
- * @param tamanio el tamaño de la imagen, por defecto a 20
+ * @param tamanio el tamaño de la imagen, por defecto a 40
  */
 @Composable
 fun ComponenteImagenLocal(
@@ -87,6 +87,10 @@ fun ComponenteImagenLocal(
 }
 
 
+/**
+ * Crea una imagen pasandole una cadena de bytes
+ * @param tamanio el tamaño de la imagen, por defecto a 40
+ */
 @Composable
 fun ComponenteImagenBaseDatos(
     imagen: ByteArray?,
@@ -114,7 +118,7 @@ Box(Modifier){
 /**
  * Crea una imagen redondeada
  * @param id la imagen que se quiere que aparezca del api
- * @param tamanio el tamaño de la imagen, por defecto a 20
+ * @param tamanio el tamaño de la imagen, por defecto a 40
  */
 @Composable
 fun ComponenteImagenRedondeadaLocal(
@@ -132,6 +136,10 @@ fun ComponenteImagenRedondeadaLocal(
 
 }
 
+/**
+ * Crea una imagen redondeada pasandole una cadena de bytes
+ * @param tamanio el tamaño de la imagen, por defecto a 40
+ */
 @Composable
 fun ComponenteImagenRedondeadaBase(
     imagen: ByteArray?,

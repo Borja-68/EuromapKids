@@ -32,18 +32,28 @@ interface PreferencesRepoInterface {
      */
     fun getSharedPref(): SharedPreferences
 
-
+    /**
+     * cambia el idioma y modo de visualizacion de el usuario
+     */
     fun setIdiomaYModo(
         idioma: String,
         modoOscuro: Boolean,
         onSuccess: () -> Unit,
         onError: () -> Unit
     )
+
+    /**
+     * cambia el idioma de el usuario
+     */
      fun setIdioma(
         idioma: String,
         onSuccess: () -> Unit,
         onError: () -> Unit
     )
+
+    /**
+     * cambia el modo de visualización
+     */
      fun setCambioModoOscuro(
         onSuccess: () -> Unit,
         onError: () -> Unit

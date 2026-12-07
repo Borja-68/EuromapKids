@@ -49,6 +49,11 @@ fun ComponenteTitulo(
         )
 }
 
+/**
+ * crea un texto sin un color de fondo
+ * @param titulo
+ * @param tamanio tamaño del texto
+ */
 @Composable
 fun ComponenteTituloSinFondo(
     color: Color = Color.Transparent,

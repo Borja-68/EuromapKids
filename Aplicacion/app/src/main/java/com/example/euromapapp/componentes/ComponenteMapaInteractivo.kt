@@ -9,6 +9,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 
+/**
+ * Crea el mapa interactivo
+ * @param idioma indica en que idioma se va a jugar
+ * @param mapaNombre aunque se llame así, contiene la id del mapa, sirve para seleccionar el mapa a jugar
+*/
 @Composable
 fun ComponenteMapaInteractivo(
     idioma: String,
@@ -68,6 +73,13 @@ fun ComponenteMapaInteractivo(
     )
 }
 
+/**
+ * Prepara y carga en el WebView la página del mapa interactivo.
+ * Lee desde assets la plantilla HTML y los archivos SVG y JSON del mapa,
+ * sustituye los marcadores de contenido e idioma, aplica los colores recibidos
+ * y carga el HTML resultante en el WebView.
+ * Guarda [pageKey] en la etiqueta del WebView para identificar la página cargada.
+ */
 private fun cargarPagina(
     webView: WebView,
     assets: android.content.res.AssetManager,

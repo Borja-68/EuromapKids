@@ -15,6 +15,10 @@ import com.example.euromapapp.R
 
 data class DatosSwitch (var valor: Boolean=true,val modifier: Modifier = Modifier,val accion: (Boolean) -> Unit = {})
 
+/**
+ * Crea un switch con un texto encima el cual,
+ * al hacer click en el switch este va cambiando de activo a inactivo
+ */
 @Composable
 fun ComponenteSwitch(valor: DatosSwitch){
     Switch(checked = valor.valor,

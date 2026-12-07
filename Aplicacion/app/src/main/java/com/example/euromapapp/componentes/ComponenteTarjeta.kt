@@ -79,7 +79,8 @@ data class TarjetaResultado(
 )
 
 /**
- * crea una tarjeta con el contenido en horizontal
+ * crea una tarjeta con el contenido en horizontal de el resultado de un usuario
+ * mostrando además de que mapa y tipo son
  * @param tamanio cambia el tamaño de la imagen y texto de la tarjeta, predefinido a 40
  */
 @Composable
@@ -172,6 +173,11 @@ fun ComponenteTarjetaHorizontalPrincipal(
     }
 }
 
+/**
+ * crea una tarjeta con el contenido en horizontal indicando el puesto con una imagen
+ * y después mostrando el resultado de el usuario
+ * @param tamanio cambia el tamaño de la imagen y texto de la tarjeta, predefinido a 40
+ */
 @Composable
 fun ComponenteTarjetaClasificacion(
     msjNombre: String,
@@ -223,6 +229,11 @@ fun ComponenteTarjetaClasificacion(
     }
 }
 
+/**
+ * crea una tarjeta con el contenido en horizontal indicando
+ * el resultado de un usuario en un mapa
+ * @param tamanio cambia el tamaño de la imagen y texto de la tarjeta, predefinido a 40
+ */
 @Composable
 fun ComponenteTarjetaPuntuacion(
     contenido: TarjetaResultado,
@@ -307,37 +318,6 @@ fun ComponenteTarjetaPuntuacion(
     }
 }
 
-///**
-//* crea una tarjeta con el contenido en vertical
-//* @param tamanio cambia el tamaño de la imagen y texto de la tarjeta, predefinido a 40
-//*/
-//@Composable
-//fun ComponenteTarjetaVertical(
-//    contenido: Tarjeta,
-//    tamanio: Int = 40
-//) {
-//    Box( modifier = Modifier.clickable(onClick ={contenido.accion()})
-//        .background(color = MaterialTheme.colorScheme.secondary)
-//        .padding(horizontal = 4.dp,)
-//        .width(width = (tamanio*4).dp),
-//        contentAlignment = Alignment.Center
-//    ){
-//        Column (
-//            horizontalAlignment = Alignment.CenterHorizontally){
-//            ComponenteImagen(id = contenido.imagen, tamanio = (tamanio*4))
-//            Text(
-//                text = contenido.titulo,
-//                modifier = Modifier.padding(horizontal = 4.dp),
-//                fontSize = (tamanio).sp,
-//                color =MaterialTheme.colorScheme.onSecondary,
-//                overflow = TextOverflow.Ellipsis,
-//                maxLines = 3
-//
-//            )
-//        }
-//    }
-//}
-//
 
 @Preview
 @Composable

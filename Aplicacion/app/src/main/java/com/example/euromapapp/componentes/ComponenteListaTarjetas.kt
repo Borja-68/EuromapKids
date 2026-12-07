@@ -7,7 +7,6 @@ import ComponenteTarjetaHorizontalPrincipal
 import TarjetaClasificacion
 import TarjetaPrincipal
 import TarjetaResultadoPerfil
-import android.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +27,7 @@ import com.example.euromapapp.R
 
 /**
  * crea una lista de trajetas que se puede escrolear de manera vertical
- * @param tarjetas tarjetas que aparecerán en la lista
+ * @param tipos contiene los tipos de mapas que se van a mostrar
  * @param tamanioCaja la altura que tendrá donde se contiene la lista
  * @param tamanio tamaño de las tarjetas de dentro de la lista
  */
@@ -61,12 +60,18 @@ fun ComponenteListaTarjetasVerticalTipos(
     }
 }
 
+/**
+ * crea una lista de trajetas que se puede escrolear de manera vertical
+ * @param clasificacion contiene las puntuaciones de los usuarios de un mapa concreto
+ * @param tamanioCaja la altura que tendrá donde se contiene la lista
+ * @param tamanio tamaño de las tarjetas de dentro de la lista
+ */
 @Composable
 fun ComponenteListaTarjetasVerticalClasificacion(
     msjNombre: String,
     msjAciertos: String,
     msjTiempo: String,
-    tipos: List<TarjetaClasificacion>,
+    clasificacion: List<TarjetaClasificacion>,
     tamanioCaja: Int = 250,
     tamanio: Int = 20
 ) {
@@ -86,7 +91,7 @@ fun ComponenteListaTarjetasVerticalClasificacion(
             verticalArrangement = Arrangement.spacedBy((tamanio * 0.3).dp)
         )
         {
-            items(tipos) { tipos ->
+            items(clasificacion) { tipos ->
                 ComponenteTarjetaClasificacion(
                     msjNombre = msjNombre,
                     msjAciertos = msjAciertos,
@@ -102,13 +107,13 @@ fun ComponenteListaTarjetasVerticalClasificacion(
 
 /**
  * crea una lista de trajetas que se puede escrolear de manera vertical
- * @param tarjetas tarjetas que aparecerán en la lista
+ * @param puntuaciones puntuaciones de un usuario
  * @param tamanioCaja la altura que tendrá donde se contiene la lista
  * @param tamanio tamaño de las tarjetas de dentro de la lista
  */
 @Composable
 fun ComponenteListaTarjetasVerticalPerfil(
-    tipos: List<TarjetaResultadoPerfil>,
+    puntuaciones: List<TarjetaResultadoPerfil>,
     tamanioCaja: Int = 250,
     tamanio: Int = 20
 ) {
@@ -125,7 +130,7 @@ fun ComponenteListaTarjetasVerticalPerfil(
             verticalArrangement = Arrangement.spacedBy((tamanio * 0.3).dp)
         )
         {
-            items(tipos) { tipos ->
+            items(puntuaciones) { tipos ->
                 ComponenteTarjetaHorizontalPersonal(
                     tipos,
                     tamanio=tamanio
@@ -134,49 +139,6 @@ fun ComponenteListaTarjetasVerticalPerfil(
         }
     }
 }
-
-
-
-//
-///**
-// * crea una lista de trajetas que se puede escrolear de manera horizontal
-// * @param tarjetas tarjetas que aparecerán en la lista
-// * @param tamanioCaja la altura que tendrá donde se contiene la lista
-// * @param tamanio tamaño de las tarjetas de dentro de la lista
-// */
-//@Composable
-//fun ComponenteListaTarjetasHorizontal(
-//    tarjetas: List<Tarjeta>,
-//    tamanioCaja: Int = 100,
-//    tamanio: Int = 20
-//) {
-//
-//    Box(
-//        Modifier.background(
-//            MaterialTheme.colorScheme.secondary,
-//            shape = RoundedCornerShape(
-//                topStart = 0.dp,
-//                topEnd = 0.dp,
-//                bottomStart = 8.dp,
-//                bottomEnd = 8.dp
-//            )
-//        )
-//    ) {
-//
-//        LazyRow(
-//            modifier = Modifier
-//                .padding(all = (tamanio / 2).dp)
-//                .fillMaxWidth(),
-//            horizontalArrangement = Arrangement.spacedBy((tamanio * 0.5).dp),
-//            verticalAlignment = Alignment.CenterVertically
-//            )
-//        {
-//            items(tarjetas) { tarjeta ->
-//                    ComponenteTarjetaVertical(contenido = tarjeta, tamanio = tamanio)
-//            }
-//        }
-//    }
-//}
 
 
 @Preview(showSystemUi = true)
@@ -197,8 +159,6 @@ fun prevComponenteListaTarjetas() {
         DatosTituloCaja("str")
     )
     Column {
-//    ComponenteListaTarjetasVerticalTipos(tipos);
         ComponenteListaTarjetasVerticalPerfil(tarjetas)
-//    ComponenteListaTarjetasHorizontal(tarjetas)
     }
 }

@@ -5,6 +5,9 @@ import com.example.euromapapp.repositorio.DTO.ModificaUsuarioDTO
 import com.example.euromapapp.repositorio.DTO.PuntuacionPersonalPorTipoEnvioDTO
 
 interface InterfazCambioDeDatosYPerfilRepo {
+    /**
+     * obtiene todos los datos se pueden cambiar del usuario de la base de datos
+     */
     fun obtenerDatosACambiar(
         authorization: String,
         id: Int,
@@ -12,6 +15,9 @@ interface InterfazCambioDeDatosYPerfilRepo {
         onError: (String) -> Unit
     )
 
+    /**
+     * cambia los datos de un usuario
+     */
     fun modificarDatos(
         authorization: String,
         id: Int,
@@ -20,6 +26,9 @@ interface InterfazCambioDeDatosYPerfilRepo {
         onError: (String) -> Unit
     )
 
+    /**
+     * obtiene todas las puntuaciones de un usuario
+     */
     fun obtenerPuntuaciones(
         authorization: String,
         nombre: String,

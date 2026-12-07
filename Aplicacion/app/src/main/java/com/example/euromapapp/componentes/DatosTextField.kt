@@ -85,37 +85,6 @@ fun ComponenteTextField(datos: DatosTextField) {
 }
 
 /**
- * crea una caja donde el usuario puede escribir, pero los datos pertenecen a una lista
- */
-@Composable
-fun ComponenteTextFieldLista(datos: DatosTextFieldLista) {
-    datos.listaColor = listOf(
-        MaterialTheme.colorScheme.secondary,
-        MaterialTheme.colorScheme.onSecondary,
-        MaterialTheme.colorScheme.primary,
-        MaterialTheme.colorScheme.onPrimary
-    )
-
-    OutlinedTextField(
-        colors = TextFieldDefaults.colors(
-            focusedContainerColor = datos.listaColor.get(0),
-            unfocusedContainerColor = datos.listaColor.get(0),
-            focusedIndicatorColor = datos.listaColor.get(2),
-            cursorColor = datos.listaColor.get(3),
-            focusedTextColor = datos.listaColor.get(1),
-            unfocusedTextColor = datos.listaColor.get(1)
-        ),
-        modifier = datos.modif,
-        value = datos.txtContenido,
-        onValueChange = { txtNuevo ->
-            datos.txtContenido = datos.accion(datos.i, txtNuevo)
-        },
-        label = { Text(datos.msjPregunta, color = datos.listaColor.get(1)) },
-
-        )
-}
-
-/**
  * crea una caja donde el usuario puede escribir si contrasena,
  * esta contiene un icono que permita mostrar o ocultar lo escrito
  * @param visible parametro utilizado para saber si mostrar o no
@@ -153,25 +122,26 @@ fun ComponenteTextFieldContrasena(
         keyboardOptions = KeyboardOptions(
             keyboardType = KeyboardType.Password
         ),
-            trailingIcon = {
-                IconButton(onClick = onclickIcon
-                ) {
-                    Icon(
-                        imageVector = if (visible)
-                            Icons.Default.Visibility
-                        else
-                            Icons.Default.VisibilityOff,
-                        contentDescription = if (visible)
-                            "Ocultar contraseña"
-                        else
-                            "Mostrar contraseña",
-                        tint = datos.listaColor[1]
-                    )
-                }
-
+        trailingIcon = {
+            IconButton(onClick = onclickIcon
+            ) {
+                Icon(
+                    imageVector = if (visible)
+                        Icons.Default.Visibility
+                    else
+                        Icons.Default.VisibilityOff,
+                    contentDescription = if (visible)
+                        "Ocultar contraseña"
+                    else
+                        "Mostrar contraseña",
+                    tint = datos.listaColor[1]
+                )
             }
-        )
-    }
+
+        }
+    )
+}
+
 @Preview
 @Composable
 fun PrevComponenteTextField() {

@@ -4,11 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -20,7 +18,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.euromapapp.componentes.ComponenteListaTarjetasVerticalClasificacion
 import com.example.euromapapp.componentes.ComponenteTitulo
-import com.example.euromapapp.componentes.DenegarBoton
 import com.example.euromapapp.viewModel.vm.PaginaClasificacion
 
 val tamanioCajaClasificacion=500
@@ -56,7 +53,7 @@ fun PaginaClasificacion(
                 msjNombre = paginaClasificacionUi.obtenerString("msj_nombre",idioma),
                 msjAciertos = paginaClasificacionUi.obtenerString("msj_aciertos",idioma),
                 msjTiempo = paginaClasificacionUi.obtenerString("msj_tiempo",idioma),
-                tipos = uiState.clasificacion,
+                clasificacion = uiState.clasificacion,
                 tamanioCaja = tamanioCajaClasificacion,
                 tamanio = tamanioTextoClasificacion)
 

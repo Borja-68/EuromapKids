@@ -33,10 +33,8 @@ import com.example.euromapapp.R
 
 /**
  * Barra de navegacion de los escafolds
- * @param title texto que estara en el centro
- * @param accionMenu acccion del menu al hacer click
+ * @param title texto que estara a la izquierda
  * @param accionCerrarSesion acion que se hara al hacer click en el icono de cerrar sesion
- * @param accionCamara acccion del la barra de busqueda al hacer click
  * @param accionPerfil acccion del perfil al hacer click
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -81,7 +79,11 @@ fun ComponenteTopBar(
 private val colorFondoTopBarPagina = Color(0xFFA9C8FF)
 private val colorTextoTopBarPagina = Color(0xFF062449)
 
-/** Top app bar de Material 3 para páginas secundarias. */
+/**
+ * Barra de navegacion de los escafolds
+ * @param title texto que a la izquierda
+ * @param accionAtras acion que se hara al hacer click en la flecha
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ComponenteTopBarAtras(

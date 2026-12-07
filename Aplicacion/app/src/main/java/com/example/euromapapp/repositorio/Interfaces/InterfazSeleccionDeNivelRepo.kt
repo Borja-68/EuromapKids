@@ -5,6 +5,9 @@ import com.example.euromapapp.repositorio.DTO.PuntuacionDTO
 import com.example.euromapapp.repositorio.DTO.TipoMapaDTO
 
 interface InterfazSeleccionDeNivelRepo {
+    /**
+     * obtiene las imagen e ids de los mapa de un tipo concreto
+     */
     fun obtenerTiposMapa(
         authorization: String,
         tipo: String,
@@ -12,6 +15,9 @@ interface InterfazSeleccionDeNivelRepo {
         onError: (String) -> Unit
     )
 
+    /**
+     * obtiene el nombre de un mapa segun el idioma
+     */
     fun obtenerNombreMapa(
         authorization: String,
         id: Int,
@@ -20,6 +26,9 @@ interface InterfazSeleccionDeNivelRepo {
         onError: (String) -> Unit
     )
 
+    /**
+     * obtiene la puntuacion de el usuario en un mapa
+     */
     fun obtenerPuntuacionMapa(
         authorization: String,
         idMapa: Int,
