@@ -11,6 +11,7 @@ import java.time.Instant;
 
 @Service
 public class ServicioJwt {
+    private int tiempoFwt=3600;
     private final JwtEncoder encoder;
 
     public ServicioJwt(JwtEncoder encoder) { this.encoder = encoder; }
@@ -20,7 +21,7 @@ public class ServicioJwt {
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("euromapkids-api")
                 .issuedAt(ahora)
-                .expiresAt(ahora.plusSeconds(3600))
+                .expiresAt(ahora.plusSeconds(tiempoFwt))
                 .subject(idUsu)
                 .build();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
